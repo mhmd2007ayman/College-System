@@ -1,0 +1,289 @@
+/* ============================================
+   تصميم جامعة بني سويف التكنولوجية
+   الألوان: أزرق داكن (#0A2E5C) وذهبي (#C9A03D)
+   ============================================ */
+
+/* Base */
+body,
+body *:not(html):not(style):not(br):not(tr):not(code) {
+    box-sizing: border-box;
+    font-family: 'Segoe UI', Tahoma, Arial, sans-serif;
+    position: relative;
+}
+
+body {
+    -webkit-text-size-adjust: none;
+    background-color: #f4f7fc;
+    color: #2c3e50;
+    height: 100%;
+    line-height: 1.5;
+    margin: 0;
+    padding: 0;
+    width: 100% !important;
+}
+
+p,
+ul,
+ol,
+blockquote {
+    line-height: 1.6;
+    text-align: left;
+}
+
+a {
+    color: #0A2E5C;
+    text-decoration: none;
+}
+
+a:hover {
+    color: #C9A03D;
+}
+
+/* Typography */
+h1 {
+    color: #0A2E5C;
+    font-size: 22px;
+    font-weight: bold;
+    margin-top: 0;
+    text-align: left;
+    border-bottom: 2px solid #C9A03D;
+    padding-bottom: 8px;
+}
+
+h2 {
+    color: #0A2E5C;
+    font-size: 18px;
+    font-weight: bold;
+    margin-top: 0;
+}
+
+h3 {
+    color: #2c3e50;
+    font-size: 16px;
+    font-weight: bold;
+    margin-top: 0;
+}
+
+p {
+    font-size: 16px;
+    line-height: 1.6em;
+    margin-top: 0;
+    color: #3a4a5c;
+}
+
+/* Layout */
+.wrapper {
+    -premailer-cellpadding: 0;
+    -premailer-cellspacing: 0;
+    -premailer-width: 100%;
+    background-color: #eef2f7;
+    margin: 0;
+    padding: 20px 0;
+    width: 100%;
+}
+
+.content {
+    -premailer-cellpadding: 0;
+    -premailer-cellspacing: 0;
+    -premailer-width: 100%;
+    margin: 0;
+    padding: 0;
+    width: 100%;
+}
+
+/* Header */
+.header {
+    padding: 20px 0;
+    text-align: center;
+    background-color: #0A2E5C;
+    border-radius: 8px 8px 0 0;
+}
+
+.header a {
+    color: #ffffff !important;
+    font-size: 24px;
+    font-weight: bold;
+    text-decoration: none;
+    letter-spacing: 1px;
+}
+
+/* Body */
+.body {
+    -premailer-cellpadding: 0;
+    -premailer-cellspacing: 0;
+    -premailer-width: 100%;
+    background-color: #f4f7fc;
+    margin: 0;
+    padding: 0;
+    width: 100%;
+}
+
+.inner-body {
+    -premailer-cellpadding: 0;
+    -premailer-cellspacing: 0;
+    -premailer-width: 600px;
+    background-color: #ffffff;
+    border-radius: 12px;
+    box-shadow: 0 8px 20px rgba(10, 46, 92, 0.08);
+    margin: 0 auto;
+    padding: 0;
+    width: 600px;
+    border: 1px solid #d9e2ec;
+}
+
+.inner-body a {
+    word-break: break-all;
+    color: #0A2E5C;
+    font-weight: 500;
+}
+
+/* Subcopy */
+.subcopy {
+    border-top: 1px solid #d9e2ec;
+    margin-top: 30px;
+    padding-top: 20px;
+}
+
+.subcopy p {
+    font-size: 14px;
+    color: #6b7a8a;
+}
+
+/* Footer */
+.footer {
+    -premailer-cellpadding: 0;
+    -premailer-cellspacing: 0;
+    -premailer-width: 600px;
+    margin: 20px auto 0;
+    padding: 0;
+    text-align: center;
+    width: 600px;
+}
+
+.footer p {
+    color: #6b7a8a;
+    font-size: 13px;
+    text-align: center;
+}
+
+.footer a {
+    color: #C9A03D;
+    text-decoration: none;
+    font-weight: 500;
+}
+
+/* Tables */
+.table table {
+    -premailer-cellpadding: 0;
+    -premailer-cellspacing: 0;
+    -premailer-width: 100%;
+    margin: 25px auto;
+    width: 100%;
+}
+
+.table th {
+    border-bottom: 2px solid #C9A03D;
+    color: #0A2E5C;
+    margin: 0;
+    padding-bottom: 8px;
+}
+
+.table td {
+    color: #3a4a5c;
+    font-size: 15px;
+    line-height: 20px;
+    margin: 0;
+    padding: 12px 0;
+    border-bottom: 1px solid #e2e8f0;
+}
+
+.content-cell {
+    max-width: 100vw;
+    padding: 36px;
+}
+
+/* Buttons */
+.action {
+    -premailer-cellpadding: 0;
+    -premailer-cellspacing: 0;
+    -premailer-width: 100%;
+    margin: 30px auto;
+    padding: 0;
+    text-align: center;
+    width: 100%;
+}
+
+.button {
+    -webkit-text-size-adjust: none;
+    border-radius: 30px;
+    color: #ffffff !important;
+    display: inline-block;
+    font-weight: bold;
+    overflow: hidden;
+    text-decoration: none;
+    padding: 12px 30px;
+    background-color: #0A2E5C;
+    border: 2px solid #0A2E5C;
+    transition: all 0.3s ease;
+}
+
+.button-primary {
+    background-color: #0A2E5C;
+    border: 2px solid #0A2E5C;
+}
+
+.button-primary:hover {
+    background-color: #C9A03D !important;
+    border-color: #C9A03D !important;
+}
+
+/* Panels */
+
+
+
+
+.panel-content p {
+    color: #2c3e50;
+}
+
+.panel-item {
+    padding: 0;
+}
+
+.panel-item p:last-of-type {
+    margin-bottom: 0;
+    padding-bottom: 0;
+}
+
+.panel {
+    border-left: 6px solid #C9A03D;
+    margin: 25px 0;
+    background-color: #f8fafc;
+    border-radius: 0 8px 8px 0;
+}
+.panel-content {
+    background-color: #f8fafc;
+    color: #2c3e50;
+    padding: 20px;
+}
+
+/* Utilities */
+.break-all {
+    word-break: break-all;
+}
+
+/* صندوق رمز التحقق المميز */
+.code-box {
+    background-color: #0A2E5C;
+    color: #C9A03D !important;
+    font-size: 38px !important;
+    font-weight: bold;
+    letter-spacing: 10px;
+    text-align: center;
+    padding: 20px 25px;
+    border-radius: 12px;
+    border: 2px dashed #C9A03D;
+    font-family: 'Courier New', monospace;
+    margin: 25px 0;
+    box-shadow: inset 0 0 10px rgba(0,0,0,0.1);
+}
