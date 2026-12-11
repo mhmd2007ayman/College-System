@@ -1,0 +1,618 @@
+/* App.css - جميع الأنماط كما هي من الكود الأصلي */
+
+:root {
+  --btu-deep: #0a2e5c;
+  --btu-blue: #1e4a7a;
+  --btu-sky: #3a7ca5;
+  --btu-gold: #c9a03d;
+  --btu-light-bg: #f5f9fe;
+  --btu-white: #ffffff;
+  --btu-gray: #f0f4fa;
+  --text-dark: #1e2f44;
+  --text-soft: #3e5670;
+  --border-soft: #e0e8f0;
+  --shadow-card: 0 15px 30px -8px rgba(10, 46, 92, 0.08);
+  --shadow-hover: 0 20px 35px -12px rgba(10, 46, 92, 0.15);
+  --success-green: #28a745;
+  --warning-orange: #fd7e14;
+  --danger-red: #dc3545;
+}
+
+.body3 {
+  font-family: 'Cairo', sans-serif;
+  background-color: var(--btu-light-bg);
+  color: var(--text-dark);
+  line-height: 1.6;
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+
+    margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  direction: rtl;
+}
+
+/* شريط التنقل */
+.navbar-btu {
+  background: rgba(255, 255, 255, 0.95) !important;
+  backdrop-filter: blur(10px);
+  border-bottom: 3px solid var(--btu-gold);
+  padding: 0.4rem 0;
+  box-shadow: 0 2px 15px rgba(0,0,0,0.03);
+}
+
+.navbar-brand {
+  font-weight: 800;
+  font-size: 2rem;
+  color: var(--btu-deep) !important;
+}
+
+.navbar-brand span {
+  color: var(--btu-gold);
+  font-weight: 500;
+  font-size: 1rem;
+  margin-right: 0.3rem;
+}
+
+/* رأس المعلم */
+
+/* قسم العناوين */
+.section-title {
+  font-size: 2.5rem;
+  font-weight: 700;
+  color: var(--btu-deep);
+  margin: 2rem 0 1.5rem 0;
+  position: relative;
+}
+
+.section-title::after {
+  content: "";
+  position: absolute;
+  bottom: -10px;
+  right: 0;
+  width: 100px;
+  height: 4px;
+  background: var(--btu-gold);
+  border-radius: 4px;
+}
+
+/* مسار التنقل (Breadcrumb) */
+.breadcrumb {
+  background: transparent;
+  padding: 1rem 0;
+}
+
+.breadcrumb-item a {
+  color: var(--btu-deep);
+  text-decoration: none;
+  font-weight: 600;
+}
+
+.breadcrumb-item.active {
+  color: var(--btu-gold);
+}
+
+/* ===== نموذج إضافة فصل دراسي ===== */
+.class-form {
+  background: white;
+  border-radius: 40px;
+  padding: 2.5rem;
+  box-shadow: var(--shadow-card);
+  margin: 2rem 0;
+}
+
+.form-label {
+  font-weight: 700;
+  color: var(--btu-deep);
+  margin-bottom: 0.5rem;
+  font-size: 1.1rem;
+}
+
+.form-control, .form-select {
+  border-radius: 20px;
+  border: 2px solid var(--border-soft);
+  padding: 0.8rem 1.2rem;
+  font-family: 'Cairo', sans-serif;
+  background-color: var(--btu-gray);
+  width: 100%;
+  transition: 0.2s;
+}
+
+.form-control:focus, .form-select:focus {
+  outline: none;
+  border-color: var(--btu-gold);
+  background-color: white;
+}
+
+/* بطاقات الخيارات */
+.options-card {
+  background: var(--btu-gray);
+  border-radius: 30px;
+  padding: 2rem;
+  margin: 2rem 0;
+}
+
+.option-row {
+  display: flex;
+  align-items: center;
+  gap: 2rem;
+  flex-wrap: wrap;
+  margin-bottom: 1.5rem;
+}
+
+.option-item {
+  display: flex;
+  align-items: center;
+  gap: 0.8rem;
+}
+
+.option-item input[type="checkbox"], 
+.option-item input[type="radio"] {
+  width: 22px;
+  height: 22px;
+  accent-color: var(--btu-gold);
+}
+
+.option-item label {
+  font-weight: 600;
+  color: var(--text-dark);
+}
+
+/* أيقونات المواد */
+.subject-icon-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(100px, 1fr));
+  gap: 1rem;
+  margin: 1.5rem 0;
+}
+
+.subject-icon {
+  background: white;
+  border-radius: 20px;
+  padding: 1rem;
+  text-align: center;
+  border: 2px solid var(--border-soft);
+  cursor: default;
+  transition: 0.2s;
+}
+
+.subject-icon:hover {
+  border-color: var(--btu-gold);
+  transform: translateY(-3px);
+}
+
+.subject-icon.selected {
+  border-color: var(--btu-gold);
+  background: rgba(201, 160, 61, 0.1);
+}
+
+.subject-icon .icon {
+  font-size: 2rem;
+  margin-bottom: 0.5rem;
+}
+
+/* قائمة الطلاب (مثال) */
+.students-list {
+  background: white;
+  border-radius: 25px;
+  padding: 1.5rem;
+  max-height: 300px;
+  overflow-y: auto;
+  border: 2px solid var(--border-soft);
+}
+
+.student-item {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  padding: 0.8rem;
+  border-bottom: 1px solid var(--border-soft);
+}
+
+.student-item:last-child {
+  border-bottom: none;
+}
+
+.student-avatar {
+  width: 40px;
+  height: 40px;
+  background: rgba(201, 160, 61, 0.2);
+  border-radius: 12px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-weight: 700;
+  color: var(--btu-deep);
+}
+
+/* أزرار الإجراءات */
+.btn-gold {
+  background: var(--btu-gold);
+  color: var(--btu-deep);
+  border: none;
+  border-radius: 50px;
+  padding: 0.8rem 2.5rem;
+  font-weight: 700;
+  text-decoration: none;
+  display: inline-block;
+  transition: 0.2s;
+  border: 2px solid transparent;
+  font-size: 1.1rem;
+}
+
+.btn-gold:hover {
+  background: var(--btu-deep);
+  color: white;
+  border-color: var(--btu-gold);
+}
+
+.btn-outline-gold {
+  border: 2px solid var(--btu-gold);
+  color: var(--btu-deep);
+  border-radius: 50px;
+  padding: 0.7rem 2.2rem;
+  font-weight: 700;
+  text-decoration: none;
+  display: inline-block;
+  background: transparent;
+}
+
+.btn-outline-gold:hover {
+  background: var(--btu-gold);
+  color: var(--btu-deep);
+}
+
+.btn-delete {
+  background: transparent;
+  border: 2px solid var(--danger-red);
+  color: var(--danger-red);
+  border-radius: 50px;
+  padding: 0.7rem 2.2rem;
+  font-weight: 700;
+  text-decoration: none;
+  display: inline-block;
+}
+
+.btn-delete:hover {
+  background: var(--danger-red);
+  color: white;
+}
+
+.btn-save {
+  background: var(--btu-deep);
+  color: white;
+  border: none;
+  border-radius: 50px;
+  padding: 1rem 4rem;
+  font-weight: 700;
+  text-decoration: none;
+  display: inline-block;
+  font-size: 1.3rem;
+  transition: 0.2s;
+}
+
+.btn-save:hover {
+  background: var(--btu-gold);
+  color: var(--btu-deep);
+}
+
+/* رمز الفصل */
+.class-code-preview {
+  background: linear-gradient(135deg, var(--btu-deep), var(--btu-blue));
+  color: white;
+  padding: 1.5rem;
+  border-radius: 30px;
+  text-align: center;
+  margin-bottom: 2rem;
+}
+
+.class-code {
+  font-size: 2.5rem;
+  font-weight: 800;
+  letter-spacing: 2px;
+  direction: ltr;
+}
+
+/* علامة إجبارية */
+.required-star {
+  color: var(--danger-red);
+  font-size: 1.2rem;
+  margin-right: 0.2rem;
+}
+
+/* ===== مكون رفع الصور ===== */
+.upload-container {
+  background: var(--btu-white);
+  border-radius: 25px;
+  padding: 1.5rem;
+  box-shadow: var(--shadow-card);
+  border: 2px solid var(--btu-gold);
+  width: 100%;
+  max-width: 900px;
+  margin: 2rem auto;
+}
+
+.upload-header {
+  text-align: center;
+  margin-bottom: 1.2rem;
+}
+
+.upload-header h2 {
+  color: var(--btu-deep);
+  font-weight: 700;
+  font-size: 1.5rem;
+  margin-bottom: 0.2rem;
+}
+
+.upload-header p {
+  color: var(--text-soft);
+  font-size: 0.9rem;
+}
+
+.upload-header i {
+  color: var(--btu-gold);
+  margin-left: 0.3rem;
+}
+
+/* ===== تخطيط أفقي مصغر ===== */
+.horizontal-layout {
+  display: flex;
+  gap: 1rem;
+  align-items: stretch;
+  flex-wrap: wrap;
+}
+
+.upload-side, .preview-side {
+  flex: 1;
+  min-width: 250px;
+}
+
+/* ===== منطقة رفع الصورة ===== */
+.upload-area {
+  background: var(--btu-gray);
+  border: 2px dashed var(--btu-gold);
+  border-radius: 20px;
+  padding: 1.2rem;
+  text-align: center;
+  cursor: pointer;
+  transition: 0.2s;
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  min-height: 200px;
+}
+
+.upload-area:hover {
+  background: rgba(201, 160, 61, 0.05);
+  border-color: var(--btu-deep);
+}
+
+.upload-area i {
+  font-size: 2.5rem;
+  color: var(--btu-gold);
+  margin-bottom: 0.5rem;
+}
+
+.upload-area h3 {
+  color: var(--btu-deep);
+  font-weight: 600;
+  font-size: 1.1rem;
+  margin-bottom: 0.3rem;
+}
+
+.upload-area p {
+  color: var(--text-soft);
+  font-size: 0.8rem;
+}
+
+.upload-area .browse-text {
+  color: var(--btu-gold);
+  font-weight: 600;
+  text-decoration: underline;
+  cursor: pointer;
+  font-size: 0.9rem;
+}
+
+/* ===== معاينة الصورة ===== */
+.preview-container {
+  background: var(--btu-gray);
+  border-radius: 20px;
+  padding: 1rem;
+  border: 2px solid var(--border-soft);
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+}
+
+.preview-title {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 0.8rem;
+}
+
+.preview-title h4 {
+  color: var(--btu-deep);
+  font-weight: 600;
+  font-size: 1rem;
+}
+
+.preview-title button {
+  background: transparent;
+  border: 1px solid var(--btu-gold);
+  color: var(--btu-deep);
+  border-radius: 40px;
+  padding: 0.2rem 0.8rem;
+  font-size: 0.8rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: 0.2s;
+}
+
+.preview-title button:hover {
+  background: var(--btu-gold);
+  color: var(--btu-deep);
+}
+
+.image-preview {
+  background: white;
+  border-radius: 15px;
+  padding: 0.5rem;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  min-height: 120px;
+  margin-bottom: 0.8rem;
+}
+
+.image-preview img {
+  max-width: 100%;
+  max-height: 120px;
+  border-radius: 10px;
+  box-shadow: var(--shadow-card);
+}
+
+.image-preview span {
+  color: var(--text-soft);
+  font-size: 0.9rem;
+}
+
+/* ===== معلومات الصورة ===== */
+.image-info {
+  background: white;
+  border-radius: 15px;
+  padding: 0.8rem;
+}
+
+.info-row {
+  display: flex;
+  justify-content: space-between;
+  padding: 0.3rem 0;
+  border-bottom: 1px dashed var(--border-soft);
+  font-size: 0.8rem;
+}
+
+.info-row:last-child {
+  border-bottom: none;
+}
+
+.info-label {
+  color: var(--text-soft);
+  font-weight: 600;
+}
+
+.info-value {
+  color: var(--btu-deep);
+  font-weight: 600;
+}
+
+/* ===== أزرار الإجراءات ===== */
+.action-buttons {
+  display: flex;
+  gap: 0.8rem;
+  justify-content: center;
+  margin-top: 1.2rem;
+  flex-wrap: wrap;
+}
+
+.btn-primary, .btn-secondary {
+  border-radius: 40px;
+  padding: 0.5rem 1.5rem;
+  font-weight: 600;
+  font-size: 0.9rem;
+  cursor: pointer;
+  transition: 0.2s;
+  display: flex;
+  align-items: center;
+  gap: 0.4rem;
+}
+
+.btn-primary {
+  background: var(--btu-deep);
+  color: white;
+  border: none;
+}
+
+.btn-primary:hover {
+  background: var(--btu-gold);
+  color: var(--btu-deep);
+}
+
+.btn-primary:disabled {
+  background: var(--btu-gray);
+  color: var(--text-soft);
+  cursor: not-allowed;
+}
+
+.btn-secondary {
+  background: transparent;
+  border: 1px solid var(--btu-gold);
+  color: var(--btu-deep);
+}
+
+.btn-secondary:hover {
+  background: var(--btu-gold);
+  color: var(--btu-deep);
+}
+
+/* ===== رسائل التنبيه ===== */
+.alert-message {
+  background: #d1e7dd;
+  border-right: 4px solid #0f5132;
+  color: #0f5132;
+  padding: 0.6rem 1rem;
+  border-radius: 12px;
+  margin-bottom: 1rem;
+  display: none;
+  align-items: center;
+  gap: 0.5rem;
+  font-size: 0.9rem;
+}
+
+.alert-message.error {
+  background: #f8d7da;
+  border-right-color: #842029;
+  color: #842029;
+}
+
+.alert-message.show {
+  display: flex;
+}
+
+/* ===== شريط التقدم ===== */
+.progress-bar-container {
+  background: var(--btu-gray);
+  border-radius: 40px;
+  height: 6px;
+  margin-bottom: 1rem;
+  overflow: hidden;
+  display: none;
+}
+
+.progress-bar-fill {
+  background: var(--btu-gold);
+  height: 100%;
+  width: 0%;
+  transition: width 0.3s;
+}
+
+/* ===== تصميم متجاوب للشاشات الصغيرة ===== */
+@media (max-width: 600px) {
+  .horizontal-layout {
+    flex-direction: column;
+  }
+  
+  .upload-area {
+    min-height: 150px;
+  }
+  
+  .upload-container {
+    padding: 1rem;
+  }
+  
+  .upload-header h2 {
+    font-size: 1.3rem;
+  }
+}

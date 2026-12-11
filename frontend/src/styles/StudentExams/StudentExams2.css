@@ -1,0 +1,296 @@
+/* src/Styles/Student/StudentExams.css */
+
+.student-exams-page {
+  --btu-deep: #0a2e5c;
+  --btu-blue: #1e4a7a;
+  --btu-gold: #c9a03d;
+  --btu-light-bg: #f5f9fe;
+  --btu-white: #ffffff;
+  --btu-gray: #f0f4fa;
+  --text-dark: #1e2f44;
+  --text-soft: #3e5670;
+  --border-soft: #e0e8f0;
+  --shadow-card: 0 15px 30px -8px rgba(10, 46, 92, 0.08);
+  --shadow-hover: 0 20px 35px -12px rgba(10, 46, 92, 0.15);
+  direction: rtl;
+}
+
+.student-exams-page .container {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 0 15px;
+}
+
+.student-exams-page .section-title {
+  font-size: 2rem;
+  font-weight: 700;
+  color: var(--btu-deep);
+  margin: 1rem 0 1.5rem 0;
+  position: relative;
+}
+
+.student-exams-page .section-title::after {
+  content: "";
+  position: absolute;
+  bottom: -10px;
+  right: 0;
+  width: 80px;
+  height: 4px;
+  background: var(--btu-gold);
+  border-radius: 4px;
+}
+
+/* ===== بطاقات نتائج الامتحانات ===== */
+.student-exams-page .exam-card-result {
+  background: white;
+  border-radius: 24px;
+  padding: 1.2rem;
+  box-shadow: var(--shadow-card);
+  transition: all 0.25s ease;
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+  border-right: 4px solid var(--btu-gold);
+}
+
+.student-exams-page .exam-card-result:hover {
+  transform: translateY(-5px);
+  box-shadow: var(--shadow-hover);
+}
+
+.student-exams-page .exam-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 0.5rem;
+  margin-bottom: 0.8rem;
+  border-bottom: 1px solid var(--border-soft);
+  padding-bottom: 0.6rem;
+}
+
+.student-exams-page .exam-header h5 {
+  font-size: 1.1rem;
+  font-weight: 700;
+  color: var(--btu-deep);
+  margin: 0;
+}
+
+.student-exams-page .exam-body {
+  flex: 1;
+}
+
+.student-exams-page .exam-body p {
+  margin-bottom: 0.5rem;
+  font-size: 0.9rem;
+  color: var(--text-soft);
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+.student-exams-page .exam-body p i {
+  width: 20px;
+  color: var(--btu-gold);
+}
+
+.student-exams-page .progress {
+  height: 8px;
+  background: var(--btu-gray);
+  border-radius: 10px;
+  overflow: hidden;
+}
+
+.student-exams-page .progress-bar {
+  border-radius: 10px;
+  transition: width 0.3s;
+}
+
+.student-exams-page .exam-footer {
+  margin-top: 1rem;
+  text-align: left;
+  border-top: 1px solid var(--border-soft);
+  padding-top: 0.8rem;
+}
+
+.student-exams-page .btn-outline-primary {
+  background: transparent;
+  border: 2px solid var(--btu-gold);
+  color: var(--btu-deep);
+  padding: 0.3rem 1rem;
+  border-radius: 40px;
+  font-weight: 600;
+  font-size: 0.85rem;
+  text-decoration: none;
+  display: inline-block;
+  transition: 0.2s;
+}
+
+.student-exams-page .btn-outline-primary:hover {
+  background: var(--btu-gold);
+  color: var(--btu-deep);
+  transform: translateY(-2px);
+}
+
+.student-exams-page .btn-gold {
+  background: var(--btu-gold);
+  color: var(--btu-deep);
+  border: none;
+  border-radius: 40px;
+  padding: 0.5rem 1.2rem;
+  font-weight: 600;
+  font-size: 0.9rem;
+  transition: 0.2s;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+.student-exams-page .btn-gold:hover {
+  background: var(--btu-deep);
+  color: white;
+  transform: translateY(-2px);
+}
+
+/* ===== أنماط المودال العامة (لأن المودال منفصل عن النطاق) ===== */
+.modal-overlay {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background: rgba(0, 0, 0, 0.6);
+  backdrop-filter: blur(3px);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 1050;
+}
+
+.modal-content {
+  background: white;
+  border-radius: 24px;
+  width: 90%;
+  max-width: 450px;
+  box-shadow: 0 25px 40px rgba(0, 0, 0, 0.2);
+  animation: modalFadeUp 0.25s ease;
+  direction: rtl;
+}
+
+@keyframes modalFadeUp {
+  from {
+    opacity: 0;
+    transform: translateY(30px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.modal-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 1rem 1.5rem;
+  border-bottom: 1px solid #eee;
+}
+
+.modal-header h4 {
+  margin: 0;
+  font-weight: 700;
+  color: var(--btu-deep);
+  font-size: 1.2rem;
+}
+
+.modal-close {
+  background: none;
+  border: none;
+  font-size: 1.5rem;
+  cursor: pointer;
+  color: #999;
+  transition: 0.2s;
+  line-height: 1;
+}
+
+.modal-close:hover {
+  color: #dc3545;
+}
+
+.modal-body {
+  padding: 1.2rem;
+}
+
+.modal-body label {
+  display: block;
+  margin-bottom: 0.4rem;
+  font-weight: 600;
+  color: #333;
+}
+
+.modal-body .form-control {
+  width: 100%;
+  padding: 0.5rem 0.8rem;
+  border: 1px solid #ddd;
+  border-radius: 12px;
+  font-size: 0.9rem;
+  transition: 0.2s;
+}
+
+.modal-body .form-control:focus {
+  outline: none;
+  border-color: var(--btu-gold);
+  box-shadow: 0 0 0 3px rgba(201, 160, 61, 0.1);
+}
+
+.modal-footer {
+  padding: 0.8rem 1.2rem;
+  border-top: 1px solid #eee;
+  display: flex;
+  justify-content: flex-end;
+  gap: 0.5rem;
+}
+
+.btn-secondary {
+  background: #f1f5f9;
+  color: #475569;
+  border: none;
+  border-radius: 40px;
+  padding: 0.4rem 1.2rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: 0.2s;
+}
+
+.btn-secondary:hover {
+  background: #e2e8f0;
+}
+
+.btn-primary {
+  background: var(--btu-gold);
+  color: var(--btu-deep);
+  border: none;
+  border-radius: 40px;
+  padding: 0.4rem 1.2rem;
+  font-weight: 700;
+  cursor: pointer;
+  transition: 0.2s;
+}
+
+.btn-primary:hover {
+  background: #b38f2e;
+  transform: translateY(-2px);
+}
+
+/* ===== تحسينات للشاشات الصغيرة ===== */
+@media (max-width: 768px) {
+  .student-exams-page .section-title {
+    font-size: 1.5rem;
+  }
+  .student-exams-page .exam-card-result {
+    padding: 1rem;
+  }
+  .student-exams-page .exam-header h5 {
+    font-size: 1rem;
+  }
+}

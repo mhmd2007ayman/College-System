@@ -1,0 +1,301 @@
+/* ============================================
+   STUDENT EXAM STYLES - معزولة بالكامل
+   ============================================ */
+
+.student-exam-wrapper {
+  --btu-deep: #0a2e5c;
+  --btu-blue: #1e4a7a;
+  --btu-sky: #3a7ca5;
+  --btu-gold: #c9a03d;
+  --btu-light-bg: #f5f9fe;
+  --btu-white: #ffffff;
+  --btu-gray: #f0f4fa;
+  --text-dark: #1e2f44;
+  --text-soft: #3e5670;
+  --border-soft: #e0e8f0;
+  --shadow-card: 0 15px 30px -8px rgba(10, 46, 92, 0.08);
+  --shadow-hover: 0 20px 35px -12px rgba(10, 46, 92, 0.15);
+  direction: rtl;
+}
+
+/* صفحة بدء الامتحان */
+.student-exam-wrapper .exam-start-card {
+  background: white;
+  border-radius: 40px;
+  padding: 3rem;
+  box-shadow: var(--shadow-card);
+  max-width: 800px;
+  margin: 0 auto;
+}
+
+.student-exam-wrapper .exam-info-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 1.5rem;
+  margin: 2rem 0;
+}
+
+.student-exam-wrapper .info-item {
+  background: var(--btu-light-bg);
+  border-radius: 20px;
+  padding: 1.5rem;
+  text-align: center;
+  transition: all 0.3s;
+}
+
+.student-exam-wrapper .info-item:hover {
+  transform: translateY(-5px);
+  box-shadow: var(--shadow-hover);
+}
+
+.student-exam-wrapper .info-icon {
+  font-size: 2.5rem;
+  display: block;
+  margin-bottom: 1rem;
+}
+
+.student-exam-wrapper .info-item h5 {
+  color: var(--btu-deep);
+  margin-bottom: 0.5rem;
+  font-size: 1rem;
+}
+
+.student-exam-wrapper .info-item p {
+  color: var(--btu-gold);
+  font-weight: 700;
+  font-size: 1.5rem;
+  margin: 0;
+}
+
+.student-exam-wrapper .exam-instructions {
+  background: var(--btu-light-bg);
+  border-radius: 25px;
+  padding: 1.5rem;
+}
+
+.student-exam-wrapper .exam-instructions ul {
+  padding-right: 1.5rem;
+  margin-top: 1rem;
+}
+
+.student-exam-wrapper .exam-instructions li {
+  margin-bottom: 0.5rem;
+}
+
+/* شريط رأس الامتحان */
+.student-exam-wrapper .exam-header-bar {
+  background: white;
+  border-radius: 30px;
+  padding: 1rem 2rem;
+  box-shadow: var(--shadow-card);
+  margin-bottom: 2rem;
+}
+
+.student-exam-wrapper .exam-progress {
+  height: 8px;
+  background: var(--btu-gray);
+  border-radius: 10px;
+}
+
+.student-exam-wrapper .exam-timer {
+  background: var(--btu-deep);
+  color: white;
+  padding: 0.5rem 1rem;
+  border-radius: 50px;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  float: left;
+}
+
+.student-exam-wrapper .exam-timer.timer-warning {
+  background: #dc3545;
+  animation: pulse 1s infinite;
+}
+
+@keyframes pulse {
+  0% { transform: scale(1); }
+  50% { transform: scale(1.05); }
+  100% { transform: scale(1); }
+}
+
+/* بطاقة السؤال */
+.student-exam-wrapper .exam-question-card {
+  background: white;
+  border-radius: 30px;
+  padding: 2rem;
+  box-shadow: var(--shadow-card);
+  margin-bottom: 2rem;
+}
+
+.student-exam-wrapper .question-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+/* أزرار التنقل */
+.student-exam-wrapper .exam-navigation-buttons {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.student-exam-wrapper .exam-navigation-buttons button {
+  min-width: 120px;
+}
+
+/* خيارات MCQ */
+.student-exam-wrapper .mcq-options-area {
+  margin-top: 2rem;
+}
+
+.student-exam-wrapper .mcq-option {
+  margin-bottom: 1rem;
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  padding: 0.8rem 1rem;
+  border-radius: 15px;
+  border: 2px solid var(--border-soft);
+  transition: all 0.2s;
+}
+
+.student-exam-wrapper .mcq-option:hover {
+  border-color: var(--btu-gold);
+  background: rgba(201, 160, 61, 0.05);
+}
+
+.student-exam-wrapper .mcq-option input[type="radio"],
+.student-exam-wrapper .mcq-option input[type="checkbox"] {
+  width: 20px;
+  height: 20px;
+  cursor: pointer;
+  accent-color: var(--btu-gold);
+}
+
+.student-exam-wrapper .mcq-option label {
+  flex: 1;
+  cursor: pointer;
+  font-size: 1.1rem;
+}
+
+/* خيارات صح/خطأ */
+.student-exam-wrapper .tf-options-area {
+  display: flex;
+  gap: 2rem;
+  margin-top: 2rem;
+  justify-content: center;
+}
+
+.student-exam-wrapper .tf-option {
+  flex: 1;
+  max-width: 200px;
+}
+
+.student-exam-wrapper .tf-option input[type="radio"] {
+  display: none;
+}
+
+.student-exam-wrapper .tf-option label {
+  display: block;
+  text-align: center;
+  padding: 1rem;
+  border: 3px solid var(--border-soft);
+  border-radius: 50px;
+  cursor: pointer;
+  transition: all 0.2s;
+  font-weight: 600;
+}
+
+.student-exam-wrapper .tf-option input[type="radio"]:checked + label {
+  border-color: var(--btu-gold);
+  background: rgba(201, 160, 61, 0.1);
+}
+
+.student-exam-wrapper .tf-option:first-child label:hover {
+  border-color: #28a745;
+}
+
+.student-exam-wrapper .tf-option:last-child label:hover {
+  border-color: #dc3545;
+}
+
+/* حقل الإجابة المقالية */
+.student-exam-wrapper .essay-answer-area {
+  margin-top: 2rem;
+}
+
+.student-exam-wrapper .essay-answer-area textarea {
+  border-radius: 20px;
+  border: 2px solid var(--border-soft);
+  padding: 1rem;
+  font-size: 1rem;
+  resize: vertical;
+}
+
+.student-exam-wrapper .essay-answer-area textarea:focus {
+  border-color: var(--btu-gold);
+  outline: none;
+  box-shadow: 0 0 0 3px rgba(201, 160, 61, 0.1);
+}
+
+/* تحسينات للشاشات الصغيرة */
+@media (max-width: 768px) {
+  .student-exam-wrapper .exam-start-card {
+    padding: 1.5rem;
+  }
+  
+  .student-exam-wrapper .exam-info-grid {
+    grid-template-columns: repeat(2, 1fr);
+    gap: 1rem;
+  }
+  
+  .student-exam-wrapper .exam-header-bar .row {
+    flex-direction: column;
+    gap: 1rem;
+    text-align: center;
+  }
+  
+  .student-exam-wrapper .exam-timer {
+    float: none;
+    display: flex;
+    justify-content: center;
+  }
+  
+  .student-exam-wrapper .exam-navigation-buttons {
+    flex-direction: column;
+    gap: 1rem;
+  }
+  
+  .student-exam-wrapper .exam-navigation-buttons button {
+    width: 100%;
+  }
+  
+  .student-exam-wrapper .tf-options-area {
+    flex-direction: column;
+    gap: 1rem;
+  }
+  
+  .student-exam-wrapper .tf-option {
+    max-width: 100%;
+  }
+}
+
+@media (max-width: 576px) {
+  .student-exam-wrapper .exam-info-grid {
+    grid-template-columns: 1fr;
+  }
+  
+  .student-exam-wrapper .info-item {
+    padding: 1rem;
+  }
+  
+  .student-exam-wrapper .info-icon {
+    font-size: 2rem;
+  }
+  
+  .student-exam-wrapper .info-item p {
+    font-size: 1.2rem;
+  }
+}

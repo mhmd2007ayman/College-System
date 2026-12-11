@@ -1,0 +1,641 @@
+@import url('https://fonts.googleapis.com/css2?family=Cairo:wght@400;500;600;700;800&display=swap');
+
+/* ========== المتغيرات ========== */
+.bsu-navbar-wrapper {
+  --nb-deep:        #0A2E5C;
+  --nb-deep-80:     rgba(10, 46, 92, 0.8);
+  --nb-gold:        #C9A03D;
+  --nb-gold-lt:     rgba(201, 160, 61, 0.12);
+  --nb-gold-dark:   #a8832e;
+  --nb-white:       #ffffff;
+  --nb-white-90:    rgba(255, 255, 255, 0.92);
+  --nb-border:      rgba(10, 46, 92, 0.08);
+  --nb-shadow:      0 8px 32px -4px rgba(10, 46, 92, 0.16),
+                    0 2px 8px -2px rgba(10, 46, 92, 0.06);
+  --nb-shadow-lg:   0 20px 50px -10px rgba(10, 46, 92, 0.22),
+                    0 8px 16px -6px rgba(0,0,0,0.06);
+  --nb-radius:      20px;
+  --nb-radius-sm:   12px;
+  --nb-transition:  0.28s cubic-bezier(0.34, 1.56, 0.64, 1);
+  --nb-ease:        0.22s ease;
+  font-family: 'Cairo', sans-serif;
+}
+
+/* ========== النافبار الأساسي ========== */
+.bsu-navbar-wrapper .bsu-navbar {
+  position: fixed;
+  top: 14px;
+  right: 16px;
+  left: 16px;
+  z-index: 2000;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  background: rgba(255, 255, 255, 0.96);
+  background: var(--nb-white-90);
+  backdrop-filter: blur(24px) saturate(180%);
+  -webkit-backdrop-filter: blur(24px) saturate(180%);
+  border-radius: var(--nb-radius);
+  padding: 0.55rem 1.2rem;
+  box-shadow: var(--nb-shadow);
+  border: 1px solid rgba(255, 255, 255, 0.6);
+  transition: box-shadow var(--nb-ease), background var(--nb-ease), top var(--nb-ease);
+  direction: rtl;
+}
+
+.bsu-navbar-wrapper .bsu-navbar.is-scrolled {
+  background: rgba(255, 255, 255, 0.97);
+  box-shadow: var(--nb-shadow-lg);
+  top: 8px;
+}
+
+/* ========== الشعار ========== */
+.bsu-navbar-wrapper .nb-logo {
+  display: flex;
+  align-items: center;
+  flex-shrink: 0;
+  text-decoration: none;
+  transition: transform 0.2s ease, opacity 0.2s ease;
+  min-width: 40px;
+}
+.bsu-navbar-wrapper .nb-logo:hover {
+  transform: scale(1.02);
+  opacity: 0.95;
+}
+
+.bsu-navbar-wrapper .nb-logo img {
+  height: 42px;
+  width: auto;
+  display: block;
+  object-fit: contain;
+}
+
+.bsu-navbar-wrapper .nb-logo-fallback {
+  display: none;
+  align-items: center;
+  justify-content: center;
+  height: 42px;
+  padding: 0 14px;
+  background: var(--nb-deep);
+  color: var(--nb-gold);
+  font-weight: 800;
+  font-size: 18px;
+  border-radius: 12px;
+  letter-spacing: 1px;
+}
+
+/* ========== الروابط الوسطى ========== */
+.bsu-navbar-wrapper .nb-center-links {
+  display: flex;
+  align-items: center;
+  gap: 0.2rem;
+  flex: 1;
+  justify-content: center;
+}
+
+.bsu-navbar-wrapper .nb-link {
+  position: relative;
+  padding: 0.45rem 0.9rem;
+  border-radius: 40px;
+  font-size: 0.88rem;
+  font-weight: 600;
+  color: #374151;
+  text-decoration: none;
+  transition: color var(--nb-ease), background var(--nb-ease);
+  white-space: nowrap;
+  letter-spacing: 0.01em;
+  display: flex;
+  align-items: center;
+  gap: 4px;
+}
+
+.bsu-navbar-wrapper .nb-link::after {
+  content: '';
+  position: absolute;
+  bottom: 4px;
+  right: 50%;
+  left: 50%;
+  height: 2px;
+  background: var(--nb-gold);
+  border-radius: 2px;
+  transition: right var(--nb-ease), left var(--nb-ease);
+}
+
+.bsu-navbar-wrapper .nb-link:hover {
+  color: var(--nb-deep);
+  background: var(--nb-gold-lt);
+}
+
+.bsu-navbar-wrapper .nb-link.active {
+  color: var(--nb-deep);
+  background: var(--nb-gold-lt);
+  font-weight: 700;
+}
+
+.bsu-navbar-wrapper .nb-link.active::after,
+.bsu-navbar-wrapper .nb-link:hover::after {
+  right: 14px;
+  left: 14px;
+}
+
+/* ========== أيقونات الجانب الأيمن ========== */
+.bsu-navbar-wrapper .nb-icons {
+  display: flex;
+  align-items: center;
+  gap: 0.4rem;
+  flex-shrink: 0;
+}
+
+.bsu-navbar-wrapper .nb-icon-wrap {
+  position: relative;
+}
+
+/* أزرار الأيقونات */
+.bsu-navbar-wrapper .nb-icon-btn {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 44px;
+  height: 44px;
+  border-radius: 14px;
+  border: 1px solid var(--nb-border);
+  background: var(--nb-white);
+  cursor: pointer;
+  transition: all var(--nb-ease);
+  color: var(--nb-deep);
+  text-decoration: none;
+  flex-shrink: 0;
+  box-shadow: 0 2px 6px -2px rgba(10,46,92,0.06);
+  outline: none;
+  overflow: hidden;
+}
+
+.bsu-navbar-wrapper .nb-icon-btn svg {
+  color: var(--nb-deep);
+  transition: color var(--nb-ease), transform var(--nb-ease);
+}
+
+.bsu-navbar-wrapper .nb-icon-btn:hover,
+.bsu-navbar-wrapper .nb-icon-wrap.active .nb-icon-btn {
+  background: var(--nb-deep);
+  border-color: var(--nb-deep);
+  transform: translateY(-2px);
+  box-shadow: 0 8px 20px -6px rgba(10, 46, 92, 0.3);
+}
+
+.bsu-navbar-wrapper .nb-icon-btn:hover svg,
+.bsu-navbar-wrapper .nb-icon-wrap.active .nb-icon-btn svg {
+  color: white;
+  transform: scale(1.1);
+}
+
+/* صورة البروفايل */
+.bsu-navbar-wrapper .nb-profile-btn {
+  padding: 0;
+}
+.bsu-navbar-wrapper .nb-profile-img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  border-radius: 12px;
+  transition: transform 0.2s ease;
+}
+.bsu-navbar-wrapper .nb-profile-btn:hover .nb-profile-img {
+  transform: scale(1.05);
+}
+
+/* ========== Badge الإشعارات (محسن) ========== */
+.bsu-navbar-wrapper .nb-badge {
+  position: absolute;
+  top: -8px;
+  left: -8px;
+  background: linear-gradient(135deg, #ef4444, #dc2626);
+  color: white;
+  font-size: 0.7rem;
+  font-weight: 800;
+  min-width: 20px;
+  height: 20px;
+  padding: 0 5px;
+  border-radius: 20px;
+  border: 2px solid white;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  line-height: 1;
+  box-shadow: 0 2px 8px rgba(239,68,68,0.5), 0 0 0 2px rgba(255,255,255,0.9);
+  animation: badgePop 0.4s var(--nb-transition) both;
+  z-index: 1;
+  transition: transform 0.2s ease;
+}
+
+.bsu-navbar-wrapper .nb-badge.has-new {
+  animation: badgePop 0.4s, pulse 2s infinite 1s;
+}
+
+@keyframes badgePop {
+  from { transform: scale(0); opacity: 0; }
+  to   { transform: scale(1); opacity: 1; }
+}
+
+@keyframes pulse {
+  0% { transform: scale(1); opacity: 1; }
+  50% { transform: scale(1.12); opacity: 0.9; }
+  100% { transform: scale(1); opacity: 1; }
+}
+
+/* ========== القائمة المنسدلة (Dropdown) ========== */
+.bsu-navbar-wrapper .nb-dropdown {
+  position: absolute;
+  top: calc(100% + 10px);
+  left: 0;
+  min-width: 320px;
+  background: white;
+  border-radius: 20px;
+  box-shadow: var(--nb-shadow-lg);
+  border: 1px solid rgba(10, 46, 92, 0.07);
+  overflow: hidden;
+  z-index: 3000;
+  animation: dropIn 0.22s cubic-bezier(0.23, 1, 0.32, 1) both;
+  transform-origin: top left;
+}
+
+@keyframes dropIn {
+  from { opacity: 0; transform: scale(0.95) translateY(-8px); }
+  to   { opacity: 1; transform: scale(1) translateY(0); }
+}
+
+.bsu-navbar-wrapper .nb-dropdown__header {
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+  padding: 1rem 1.2rem;
+  font-weight: 700;
+  font-size: 0.95rem;
+  color: var(--nb-deep);
+  background: linear-gradient(135deg, #f8fafd 0%, #eef3fb 100%);
+  border-bottom: 1px solid var(--nb-border);
+}
+
+.bsu-navbar-wrapper .nb-dropdown__count {
+  margin-right: auto;
+  background: #ef4444;
+  color: white;
+  font-size: 0.7rem;
+  padding: 2px 8px;
+  border-radius: 20px;
+  font-weight: 700;
+}
+
+.bsu-navbar-wrapper .nb-dropdown__body {
+  max-height: 300px;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+}
+
+.bsu-navbar-wrapper .nb-dropdown__body::-webkit-scrollbar {
+  width: 4px;
+}
+.bsu-navbar-wrapper .nb-dropdown__body::-webkit-scrollbar-thumb {
+  background: var(--nb-gold);
+  border-radius: 4px;
+}
+
+.bsu-navbar-wrapper .nb-dropdown__footer {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0.75rem 1rem;
+  font-size: 0.85rem;
+  background: #f8fafd;
+  border-top: 1px solid var(--nb-border);
+}
+
+.bsu-navbar-wrapper .nb-dropdown__footer a {
+  color: var(--nb-deep);
+  text-decoration: none;
+  font-weight: 700;
+  font-size: 0.85rem;
+}
+
+.bsu-navbar-wrapper .nb-dropdown__footer a:hover {
+  color: var(--nb-gold-dark);
+}
+
+/* ========== عناصر الإشعار داخل القائمة ========== */
+.bsu-navbar-wrapper .nb-notif-item {
+  display: flex;
+  align-items: flex-start;
+  gap: 0.7rem;
+  padding: 0.75rem 1.1rem;
+  border-bottom: 1px solid #f5f7fb;
+  text-decoration: none;
+  color: inherit;
+  transition: background var(--nb-ease);
+  position: relative;
+}
+.bsu-navbar-wrapper .nb-notif-item:hover {
+  background: #f5f8ff;
+}
+.bsu-navbar-wrapper .nb-notif-item.unread {
+  background: #fafbff;
+  border-right: 3px solid var(--nb-gold);
+}
+.bsu-navbar-wrapper .nb-notif-item.unread .nb-notif-dot {
+  background: #3b82f6;
+  box-shadow: 0 0 0 3px rgba(59,130,246,0.2);
+}
+
+.bsu-navbar-wrapper .nb-notif-dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: #d1d5db;
+  flex-shrink: 0;
+  margin-top: 6px;
+}
+
+.bsu-navbar-wrapper .nb-notif-content {
+  flex: 1;
+  min-width: 0;
+}
+.bsu-navbar-wrapper .nb-notif-content strong {
+  display: block;
+  font-size: 0.85rem;
+  font-weight: 700;
+  color: #1e2f44;
+  margin-bottom: 2px;
+}
+.bsu-navbar-wrapper .nb-notif-content p {
+  font-size: 0.82rem;
+  color: #64748b;
+  line-height: 1.4;
+  margin: 0 0 0.2rem;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.bsu-navbar-wrapper .nb-notif-content small {
+  font-size: 0.73rem;
+  color: #94a3b8;
+}
+
+.bsu-navbar-wrapper .nb-mark-read {
+  background: none;
+  border: none;
+  color: var(--nb-deep);
+  font-weight: 700;
+  font-size: 0.82rem;
+  cursor: pointer;
+  font-family: 'Cairo', sans-serif;
+  transition: color var(--nb-ease);
+  padding: 0;
+}
+.bsu-navbar-wrapper .nb-mark-read:hover {
+  color: var(--nb-gold-dark);
+}
+
+.bsu-navbar-wrapper .nb-empty {
+  padding: 30px;
+  text-align: center;
+  color: #94a3b8;
+  font-size: 0.9rem;
+}
+
+/* ========== زر الهمبرجر ========== */
+.bsu-navbar-wrapper .nb-hamburger {
+  display: none;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  gap: 5px;
+  width: 44px;
+  height: 44px;
+  border: 1px solid var(--nb-border);
+  border-radius: 14px;
+  background: var(--nb-white);
+  cursor: pointer;
+  padding: 0;
+  transition: background var(--nb-ease), border-color var(--nb-ease);
+  flex-shrink: 0;
+  outline: none;
+}
+.bsu-navbar-wrapper .nb-hamburger:hover,
+.bsu-navbar-wrapper .bsu-navbar.is-open .nb-hamburger {
+  background: var(--nb-deep);
+  border-color: var(--nb-deep);
+}
+
+.bsu-navbar-wrapper .nb-ham-line {
+  width: 20px;
+  height: 2px;
+  border-radius: 2px;
+  background: var(--nb-deep);
+  transition: all 0.25s ease;
+  transform-origin: center;
+}
+.bsu-navbar-wrapper .nb-hamburger:hover .nb-ham-line,
+.bsu-navbar-wrapper .bsu-navbar.is-open .nb-ham-line {
+  background: white;
+}
+.bsu-navbar-wrapper .nb-ham-line.open:nth-child(1) {
+  transform: rotate(45deg) translate(5px, 5px);
+}
+.bsu-navbar-wrapper .nb-ham-line.open:nth-child(2) {
+  opacity: 0;
+  transform: scaleX(0);
+}
+.bsu-navbar-wrapper .nb-ham-line.open:nth-child(3) {
+  transform: rotate(-45deg) translate(5px, -5px);
+}
+
+/* ========== دراور الموبايل ========== */
+.bsu-navbar-wrapper .nb-mobile-drawer {
+  position: fixed;
+  top: 0;
+  right: 0;
+  left: 0;
+  background: white;
+  border-radius: 0 0 28px 28px;
+  box-shadow: var(--nb-shadow-lg);
+  padding: 85px 1.2rem 1.5rem;
+  z-index: 1900;
+  transform: translateY(-110%);
+  transition: transform 0.35s cubic-bezier(0.2, 0.9, 0.4, 1.1);
+  border: 1px solid rgba(10,46,92,0.06);
+  border-top: none;
+}
+.bsu-navbar-wrapper .nb-mobile-drawer.open {
+  transform: translateY(0);
+}
+
+.bsu-navbar-wrapper .nb-mobile-link {
+  display: flex;
+  align-items: center;
+  gap: 0.85rem;
+  padding: 0.8rem 1rem;
+  border-radius: var(--nb-radius-sm);
+  text-decoration: none;
+  color: #374151;
+  font-size: 0.95rem;
+  font-weight: 600;
+  transition: all var(--nb-ease);
+  margin-bottom: 4px;
+}
+.bsu-navbar-wrapper .nb-mobile-link:hover {
+  background: #f5f8ff;
+  color: var(--nb-deep);
+  padding-right: 1.3rem;
+}
+.bsu-navbar-wrapper .nb-mobile-link.active {
+  background: var(--nb-gold-lt);
+  color: var(--nb-deep);
+}
+
+/* ========== الخلفية المعتمة (Overlay) ========== */
+.bsu-navbar-wrapper .nb-overlay {
+  position: fixed;
+  inset: 0;
+  background: rgba(10, 46, 92, 0.25);
+  backdrop-filter: blur(4px);
+  z-index: 1800;
+  animation: fadeIn 0.22s ease;
+}
+
+@keyframes fadeIn {
+  from { opacity: 0; }
+  to   { opacity: 1; }
+}
+
+/* ========== زر عائم لإظهار النافبار (عند إخفائه) ========== */
+.bsu-navbar-toggle-btn.floating {
+  position: fixed;
+  top: 20px;
+  right: 20px;
+  z-index: 2100;
+  width: 48px;
+  height: 48px;
+  border-radius: 24px;
+  background: rgba(10, 46, 92, 0.9);
+  border: 1px solid rgba(255,255,255,0.2);
+  color: white;
+  font-size: 1.4rem;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  box-shadow: var(--nb-shadow-lg);
+  transition: all var(--nb-ease);
+  backdrop-filter: blur(8px);
+}
+.bsu-navbar-toggle-btn.floating:hover {
+  transform: scale(1.08);
+  background-color: var(--nb-deep);
+  box-shadow: 0 12px 28px -8px rgba(10,46,92,0.5);
+}
+
+/* ========== RESPONSIVE ========== */
+@media (max-width: 960px) {
+  .bsu-navbar-wrapper .nb-center-links {
+    display: none;
+  }
+  .bsu-navbar-wrapper .nb-hamburger {
+    display: flex;
+  }
+  .bsu-navbar-wrapper .nb-icon-wrap {
+    display: none;
+  }
+}
+
+@media (max-width: 600px) {
+  .bsu-navbar-wrapper .bsu-navbar {
+    top: 10px;
+    right: 10px;
+    left: 10px;
+    padding: 0.45rem 0.9rem;
+  }
+  .bsu-navbar-wrapper .nb-logo img {
+    height: 36px;
+  }
+  .bsu-navbar-wrapper .nb-icon-btn {
+    width: 40px;
+    height: 40px;
+    border-radius: 12px;
+  }
+  .bsu-navbar-wrapper .nb-hamburger {
+    width: 40px;
+    height: 40px;
+    border-radius: 12px;
+  }
+  .bsu-navbar-wrapper .nb-mobile-drawer {
+    padding-top: 80px;
+  }
+  /* تحسين القائمة المنسدلة للهواتف */
+  .bsu-navbar-wrapper .nb-dropdown {
+    position: fixed;
+    top: 50%;
+    left: 50%;
+    right: auto;
+    transform: translate(-50%, -50%);
+    min-width: min(320px, 90vw);
+    max-height: 80vh;
+    display: flex;
+    flex-direction: column;
+    animation: modalIn 0.25s cubic-bezier(0.34, 1.56, 0.64, 1);
+  }
+  .bsu-navbar-wrapper .nb-dropdown__body {
+    max-height: 55vh;
+    flex: 1;
+  }
+  .bsu-navbar-wrapper .nb-dropdown__footer button,
+  .bsu-navbar-wrapper .nb-dropdown__footer a {
+    padding: 8px 14px;
+    font-size: 0.9rem;
+  }
+  .bsu-navbar-toggle-btn.floating {
+    top: 12px;
+    right: 12px;
+    width: 42px;
+    height: 42px;
+  }
+}
+
+@keyframes modalIn {
+  from { opacity: 0; transform: translate(-50%, -44%); }
+  to   { opacity: 1; transform: translate(-50%, -50%); }
+}
+
+@media (max-width: 380px) {
+  .bsu-navbar-wrapper .bsu-navbar {
+    padding: 0.4rem 0.75rem;
+    right: 8px;
+    left: 8px;
+  }
+  .bsu-navbar-wrapper .nb-logo img {
+    height: 32px;
+  }
+  .bsu-navbar-wrapper .nb-icon-btn {
+    width: 38px;
+    height: 38px;
+  }
+  .bsu-navbar-wrapper .nb-hamburger {
+    width: 38px;
+    height: 38px;
+  }
+}
+
+@media (min-width: 961px) {
+  .bsu-navbar-wrapper .nb-hamburger {
+    display: none;
+  }
+  .bsu-navbar-wrapper .nb-mobile-drawer {
+    display: none;
+  }
+  .bsu-navbar-wrapper .nb-overlay {
+    display: none;
+  }
+  .bsu-navbar-wrapper .nb-icon-wrap {
+    display: block;
+  }
+}

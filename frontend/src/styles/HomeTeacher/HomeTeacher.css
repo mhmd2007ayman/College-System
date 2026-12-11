@@ -1,0 +1,349 @@
+/* App.css - كل الأنماط من الكود الأصلي */
+/* ============================================
+   HOME TEACHER STYLES - معزولة بالكامل
+   ============================================ */
+
+.home-teacher-page {
+  --btu-deep: #0a2e5c;
+  --btu-blue: #1e4a7a;
+  --btu-sky: #3a7ca5;
+  --btu-gold: #c9a03d;
+  --btu-light-bg: #f5f9fe;
+  --btu-white: #ffffff;
+  --btu-gray: #f0f4fa;
+  --text-dark: #1e2f44;
+  --text-soft: #3e5670;
+  --border-soft: #e0e8f0;
+  --shadow-card: 0 15px 30px -8px rgba(10, 46, 92, 0.08);
+  --shadow-hover: 0 20px 35px -12px rgba(10, 46, 92, 0.15);
+  --success-green: #28a745;
+  --warning-orange: #fd7e14;
+  --danger-red: #dc3545;
+  direction: rtl;
+}
+
+/* رأس المعلم */
+.home-teacher-page .teacher-header {
+  background: linear-gradient(135deg, var(--btu-deep), var(--btu-blue));
+  color: white;
+  padding: 2rem 0 1.5rem 0;
+  border-radius: 0 0 40px 40px;
+  box-shadow: var(--shadow-card);
+  width: 100%;
+  position: relative;
+  top: 0;
+}
+
+.home-teacher-page .teacher-avatar {
+  width: 80px;
+  height: 80px;
+  background: var(--btu-gold);
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 2.5rem;
+  font-weight: 700;
+  color: var(--btu-deep);
+  border: 4px solid white;
+}
+
+/* قسم العناوين */
+.home-teacher-page .section-title {
+  font-size: 2.5rem;
+  font-weight: 700;
+  color: var(--btu-deep);
+  margin: 2rem 0 1.5rem 0;
+  position: relative;
+}
+
+.home-teacher-page .section-title::after {
+  content: "";
+  position: absolute;
+  bottom: -10px;
+  right: 0;
+  width: 100px;
+  height: 4px;
+  background: var(--btu-gold);
+  border-radius: 4px;
+}
+
+/* بطاقات المقررات */
+.home-teacher-page .course-card {
+  background: white;
+  border-radius: 30px;
+  padding: 1.5rem;
+  box-shadow: var(--shadow-card);
+  border-right: 6px solid var(--btu-gold);
+  margin-bottom: 1.5rem;
+}
+
+.home-teacher-page .course-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 1rem;
+}
+
+.home-teacher-page .course-code {
+  background: var(--btu-gold);
+  color: var(--btu-deep);
+  padding: 0.2rem 1rem;
+  border-radius: 50px;
+  font-weight: 700;
+}
+
+/* بطاقات الامتحانات */
+.home-teacher-page .exam-card {
+  background: white;
+  border-radius: 25px;
+  padding: 1.2rem;
+  box-shadow: var(--shadow-card);
+  margin-bottom: 1rem;
+  border: 1px solid var(--border-soft);
+}
+
+.home-teacher-page .exam-status {
+  width: 12px;
+  height: 12px;
+  border-radius: 50%;
+  display: inline-block;
+  margin-left: 0.5rem;
+}
+
+.home-teacher-page .status-active { background: var(--success-green); }
+.home-teacher-page .status-pending { background: var(--warning-orange); }
+.home-teacher-page .status-ended { background: var(--text-soft); }
+
+/* بطاقات الطلاب */
+.home-teacher-page .student-item {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  padding: 0.8rem;
+  border-bottom: 1px solid var(--border-soft);
+}
+
+.home-teacher-page .student-item:last-child {
+  border-bottom: none;
+}
+
+.home-teacher-page .student-avatar-small {
+  width: 40px;
+  height: 40px;
+  background: rgba(201, 160, 61, 0.2);
+  border-radius: 12px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: var(--btu-deep);
+  font-weight: 700;
+}
+
+/* أزرار الإجراءات */
+.home-teacher-page .btn-gold {
+  background: var(--btu-gold);
+  color: var(--btu-deep);
+  border: none;
+  border-radius: 50px;
+  padding: 0.5rem 1.5rem;
+  font-weight: 600;
+  text-decoration: none;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  transition: 0.2s;
+  cursor: pointer;
+}
+
+.home-teacher-page .btn-gold:hover {
+  background: var(--btu-deep);
+  color: white;
+}
+
+.home-teacher-page .btn-outline-gold {
+  border: 2px solid var(--btu-gold);
+  color: var(--btu-deep);
+  border-radius: 50px;
+  padding: 0.4rem 1.5rem;
+  font-weight: 600;
+  text-decoration: none;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  background: transparent;
+  transition: 0.2s;
+  cursor: pointer;
+}
+
+.home-teacher-page .btn-outline-gold:hover {
+  background: var(--btu-gold);
+  color: var(--btu-deep);
+}
+
+.home-teacher-page .btn-sm {
+  padding: 0.3rem 1rem;
+  font-size: 0.9rem;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+}
+
+/* جدول إحصائيات */
+.home-teacher-page .stats-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+  gap: 1rem;
+  margin: 2rem 0;
+}
+
+.home-teacher-page .stat-box {
+  background: white;
+  border-radius: 25px;
+  padding: 1.5rem;
+  text-align: center;
+  box-shadow: var(--shadow-card);
+}
+
+.home-teacher-page .stat-number {
+  font-size: 2.5rem;
+  font-weight: 800;
+  color: var(--btu-gold);
+}
+
+/* روابط التنقل */
+.home-teacher-page .nav-links {
+  display: flex;
+  gap: 1rem;
+  margin: 1rem 0;
+  flex-wrap: wrap;
+}
+
+.home-teacher-page .nav-link-item {
+  padding: 0.5rem 1.5rem;
+  background: white;
+  border-radius: 50px;
+  color: var(--btu-deep);
+  text-decoration: none;
+  font-weight: 600;
+  border: 1px solid var(--border-soft);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  transition: 0.2s;
+  cursor: pointer;
+}
+
+.home-teacher-page .nav-link-item:hover {
+  background: var(--btu-gold);
+  color: white;
+}
+
+.home-teacher-page .nav-link-item.active {
+  background: var(--btu-deep);
+  color: white;
+}
+
+/* تذييل الصفحة */
+.home-teacher-page .footer-btu {
+  background: var(--btu-deep);
+  color: #cdddee;
+  padding: 2rem 0;
+  margin-top: 3rem;
+  border-top: 3px solid var(--btu-gold);
+}
+
+/* تحسينات إضافية */
+.home-teacher-page .container {
+  width: 100%;
+  padding-right: 15px;
+  padding-left: 15px;
+  margin-right: auto;
+  margin-left: auto;
+}
+
+.home-teacher-page .badge {
+  display: inline-block;
+  padding: 0.25rem 0.5rem;
+  font-size: 0.75rem;
+  font-weight: 600;
+  line-height: 1;
+  text-align: center;
+  white-space: nowrap;
+  vertical-align: baseline;
+  border-radius: 0.25rem;
+}
+
+.home-teacher-page .progress {
+  height: 0.5rem;
+  background-color: var(--btu-gray);
+  border-radius: 10px;
+  overflow: hidden;
+}
+
+.home-teacher-page .progress-bar {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  overflow: hidden;
+  color: #fff;
+  text-align: center;
+  white-space: nowrap;
+  transition: width 0.6s ease;
+}
+
+/* tabs container */
+.home-teacher-page .tabs-container {
+  display: flex;
+  gap: 0.5rem;
+  border-bottom: 1px solid #ddd;
+  margin-bottom: 1.5rem;
+}
+
+.home-teacher-page .tab-btn {
+  padding: 0.6rem 1.2rem;
+  background: transparent;
+  border: none;
+  font-weight: 600;
+  color: #666;
+  cursor: pointer;
+  transition: 0.3s;
+}
+
+.home-teacher-page .tab-btn.active {
+  color: var(--btu-gold);
+  border-bottom: 2px solid var(--btu-gold);
+}
+
+/* assignment card */
+.home-teacher-page .assignment-card {
+  background: #fff;
+  transition: 0.3s;
+}
+
+.home-teacher-page .assignment-card:hover {
+  box-shadow: 0 8px 20px rgba(0,0,0,0.1);
+}
+
+.home-teacher-page .file-box {
+  background-color: #f8f9fa;
+  border: 1px solid #dee2e6;
+  border-radius: 8px;
+}
+
+.home-teacher-page .file-box a {
+  text-decoration: none;
+  color: #007bff;
+}
+
+.home-teacher-page .file-box a:hover {
+  text-decoration: underline;
+}
+
+.home-teacher-page .submission-card {
+  background-color: #fff;
+  border: 1px solid #eee;
+}

@@ -1,0 +1,242 @@
+/* ============================================================
+   BSU Notifications Page — معزول بالكامل
+   ============================================================ */
+@import url('https://fonts.googleapis.com/css2?family=Cairo:wght@400;500;600;700;800&display=swap');
+
+.bsu-notifications-page {
+  --deep-blue: #0a2e5c;
+  --gold: #c9a03d;
+  --bg-light: #f5f9ff;
+  --border-light: rgba(10, 46, 92, 0.08);
+  --shadow-sm: 0 10px 25px -8px rgba(10, 46, 92, 0.1);
+  --shadow-hover: 0 20px 30px -10px rgba(10, 46, 92, 0.15);
+  
+  min-height: 100vh;
+  background: var(--bg-light);
+  padding: 32px 24px;
+  direction: rtl;
+  font-family: 'Cairo', sans-serif;
+}
+
+.bsu-notifications-container {
+  max-width: 880px;
+  margin: 0 auto;
+  background: rgba(255, 255, 255, 0.9);
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+  border-radius: 36px;
+  box-shadow: var(--shadow-sm);
+  overflow: hidden;
+  border: 1px solid rgba(255, 255, 255, 0.5);
+}
+
+.bsu-page-header {
+  padding: 32px 32px 20px;
+  background: linear-gradient(145deg, #ffffff 0%, #fafcff 100%);
+  border-bottom: 1px solid var(--border-light);
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+}
+
+.bsu-header-title {
+  display: flex;
+  align-items: flex-start;
+  gap: 16px;
+}
+
+.bsu-icon-wrapper {
+  background: var(--deep-blue);
+  padding: 14px;
+  border-radius: 22px;
+  box-shadow: 0 12px 18px -8px rgba(10, 46, 92, 0.2);
+}
+
+.bsu-header-icon {
+  font-size: 28px;
+  color: white;
+}
+
+.bsu-header-title h1 {
+  margin: 0 0 4px;
+  font-size: 30px;
+  font-weight: 800;
+  color: var(--deep-blue);
+  letter-spacing: -0.5px;
+}
+
+.bsu-header-subtitle {
+  margin: 0;
+  color: #5a6d86;
+  font-size: 15px;
+  font-weight: 400;
+}
+
+.bsu-unread-badge {
+  background: var(--gold);
+  color: var(--deep-blue);
+  font-weight: 700;
+  padding: 8px 18px;
+  border-radius: 60px;
+  font-size: 15px;
+  border: none;
+  cursor: pointer;
+  box-shadow: 0 8px 14px -4px rgba(201, 160, 61, 0.3);
+  transition: transform 0.2s;
+}
+
+.bsu-unread-badge.pulse {
+  animation: softPulse 2s infinite;
+}
+
+@keyframes softPulse {
+  0% { box-shadow: 0 8px 14px -4px rgba(201, 160, 61, 0.3); }
+  50% { box-shadow: 0 8px 20px -2px rgba(201, 160, 61, 0.5); }
+  100% { box-shadow: 0 8px 14px -4px rgba(201, 160, 61, 0.3); }
+}
+
+/* Notifications List */
+.bsu-notifications-list {
+  padding: 16px 20px 24px;
+  background: white;
+}
+
+.bsu-notification-card {
+  display: flex;
+  align-items: center;
+  gap: 20px;
+  padding: 20px 24px;
+  margin-bottom: 10px;
+  background: white;
+  border-radius: 24px;
+  cursor: pointer;
+  transition: all 0.25s cubic-bezier(0.2, 0.9, 0.4, 1);
+  border: 1px solid var(--border-light);
+  position: relative;
+  box-shadow: 0 2px 6px rgba(0,0,0,0.01);
+}
+
+.bsu-notification-card:hover {
+  background: #ffffff;
+  border-color: rgba(10, 46, 92, 0.15);
+  box-shadow: var(--shadow-hover);
+  transform: scale(1.01) translateY(-2px);
+}
+
+.bsu-notification-card.unread {
+  background: #f0f6ff;
+  border-right: 5px solid var(--gold);
+}
+
+.bsu-card-icon {
+  width: 58px;
+  height: 58px;
+  border-radius: 20px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 26px;
+  background: #f0f4fa;
+  color: var(--deep-blue);
+  flex-shrink: 0;
+  transition: all 0.2s;
+}
+
+.bsu-notification-card:hover .bsu-card-icon {
+  transform: scale(1.05);
+}
+
+.bsu-card-icon.success { background: #e3f7e3; color: #1e7b1e; }
+.bsu-card-icon.warning { background: #fff0db; color: #c96b00; }
+.bsu-card-icon.info { background: #ddeeff; color: #0066b3; }
+
+.bsu-card-content {
+  flex: 1;
+}
+
+.bsu-card-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 8px;
+}
+
+.bsu-card-header h3 {
+  margin: 0;
+  font-size: 18px;
+  font-weight: 700;
+  color: var(--deep-blue);
+}
+
+.bsu-card-time {
+  font-size: 13px;
+  color: #64748b;
+  background: #f1f5f9;
+  padding: 5px 12px;
+  border-radius: 40px;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.bsu-card-message {
+  margin: 0;
+  color: #334155;
+  line-height: 1.6;
+  font-size: 15px;
+}
+
+.bsu-unread-dot {
+  position: absolute;
+  top: 24px;
+  right: 20px;
+  width: 12px;
+  height: 12px;
+  background: var(--gold);
+  border-radius: 50%;
+  box-shadow: 0 0 0 4px rgba(201, 160, 61, 0.2);
+}
+
+.bsu-empty-state {
+  text-align: center;
+  padding: 60px 20px;
+  color: #8899b0;
+}
+
+.bsu-empty-icon {
+  font-size: 48px;
+  margin-bottom: 16px;
+  opacity: 0.5;
+}
+
+/* Responsive */
+@media (max-width: 600px) {
+  .bsu-notifications-page {
+    padding: 12px;
+  }
+  .bsu-page-header {
+    padding: 24px 20px 16px;
+  }
+  .bsu-header-title h1 {
+    font-size: 24px;
+  }
+  .bsu-icon-wrapper {
+    padding: 10px;
+    border-radius: 18px;
+  }
+  .bsu-header-icon {
+    font-size: 22px;
+  }
+  .bsu-notification-card {
+    padding: 16px;
+    gap: 14px;
+  }
+  .bsu-card-icon {
+    width: 48px;
+    height: 48px;
+    font-size: 22px;
+  }
+  .bsu-card-header h3 {
+    font-size: 16px;
+  }
+}

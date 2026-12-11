@@ -1,0 +1,693 @@
+@import url('https://fonts.googleapis.com/css2?family=Cairo:wght@400;500;600;700;800&display=swap');
+
+.bsu-news-page {
+  --bsu-news-deep: #0a2e5c;
+  --bsu-news-gold: #c9a03d;
+  --bsu-news-gold-light: rgba(201, 160, 61, 0.1);
+  --bsu-news-border: rgba(10, 46, 92, 0.08);
+  --bsu-news-shadow-card: 0 15px 30px -10px rgba(10, 46, 92, 0.08);
+  --bsu-news-shadow-hover: 0 25px 40px -12px rgba(10, 46, 92, 0.2);
+  --bsu-news-gray-bg: #f8fafc;
+  --bsu-news-gray-dark: #1e293b;
+  --bsu-news-gray-mid: #64748b;
+  --bsu-news-gray-light: #f1f5f9;
+  --bsu-news-transition: cubic-bezier(0.2, 0, 0, 1);
+
+  background: var(--bsu-news-gray-bg);
+  direction: rtl;
+  min-height: 100vh;
+  padding-bottom: 60px;
+  font-family: "Cairo", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  color: var(--bsu-news-gray-dark);
+}
+
+/* ── Hero ── */
+.bsu-news-hero {
+  background: linear-gradient(135deg, var(--bsu-news-deep) 0%, #123a6f 100%);
+  color: white;
+  padding: 60px 20px 50px;
+  text-align: center;
+  position: relative;
+  overflow: hidden;
+}
+.bsu-news-hero::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(circle at top left, rgba(201, 160, 61, 0.15), transparent 50%),
+              radial-gradient(circle at bottom right, rgba(255, 255, 255, 0.05), transparent 50%);
+  pointer-events: none;
+}
+.bsu-news-hero-inner {
+  max-width: 900px;
+  margin: 0 auto;
+  position: relative;
+  z-index: 1;
+}
+.bsu-news-hero-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  background: rgba(201, 160, 61, 0.2);
+  backdrop-filter: blur(8px);
+  border: 1px solid rgba(201, 160, 61, 0.4);
+  padding: 6px 18px;
+  border-radius: 50px;
+  font-size: 0.85rem;
+  font-weight: 600;
+  color: var(--bsu-news-gold);
+  margin-bottom: 20px;
+  animation: bsuNewsFadeInDown 0.6s ease;
+}
+.bsu-news-hero-title {
+  font-size: clamp(2rem, 4vw, 3rem);
+  font-weight: 800;
+  margin: 0 0 16px;
+  line-height: 1.2;
+  animation: bsuNewsFadeInUp 0.6s ease 0.1s both;
+}
+.bsu-news-hero-sub {
+  font-size: clamp(1rem, 2vw, 1.15rem);
+  line-height: 1.6;
+  color: rgba(255, 255, 255, 0.9);
+  margin: 0 0 32px;
+  animation: bsuNewsFadeInUp 0.6s ease 0.2s both;
+}
+.bsu-news-search {
+  position: relative;
+  max-width: 500px;
+  margin: 0 auto;
+  animation: bsuNewsFadeInUp 0.6s ease 0.3s both;
+}
+.bsu-news-search input {
+  width: 100%;
+  padding: 14px 48px 14px 20px;
+  border: 2px solid rgba(255, 255, 255, 0.2);
+  background: rgba(255, 255, 255, 0.15);
+  backdrop-filter: blur(8px);
+  border-radius: 50px;
+  color: white;
+  font-size: 1rem;
+  outline: none;
+  transition: all 0.3s;
+  font-family: inherit;
+}
+.bsu-news-search input::placeholder {
+  color: rgba(255, 255, 255, 0.7);
+}
+.bsu-news-search input:focus {
+  border-color: var(--bsu-news-gold);
+  background: rgba(255, 255, 255, 0.25);
+}
+.bsu-news-search-icon {
+  position: absolute;
+  right: 20px;
+  top: 50%;
+  transform: translateY(-50%);
+  color: rgba(255, 255, 255, 0.7);
+  pointer-events: none;
+  font-size: 1rem;
+}
+.bsu-news-search-clear {
+  position: absolute;
+  left: 12px;
+  top: 50%;
+  transform: translateY(-50%);
+  background: rgba(255, 255, 255, 0.2);
+  border: none;
+  width: 30px;
+  height: 30px;
+  border-radius: 50%;
+  color: white;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: 0.2s;
+}
+.bsu-news-search-clear:hover {
+  background: rgba(255, 255, 255, 0.3);
+}
+
+/* ── Categories ── */
+.bsu-news-categories {
+  max-width: 1300px;
+  margin: -30px auto 30px;
+  padding: 0 20px;
+  display: flex;
+  gap: 12px;
+  flex-wrap: wrap;
+  justify-content: center;
+  position: relative;
+  z-index: 2;
+}
+.bsu-news-cat-btn {
+  padding: 12px 28px;
+  border-radius: 50px;
+  background: white;
+  color: var(--bsu-news-gray-dark);
+  font-weight: 600;
+  border: 2px solid transparent;
+  transition: all 0.25s var(--bsu-news-transition);
+  cursor: pointer;
+  font-size: 0.95rem;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.08);
+  font-family: inherit;
+}
+.bsu-news-cat-btn:hover {
+  color: var(--bsu-news-deep);
+  border-color: var(--bsu-news-deep);
+  transform: translateY(-2px);
+  box-shadow: 0 8px 20px rgba(10, 46, 92, 0.15);
+}
+.bsu-news-cat-btn.active {
+  background: var(--bsu-news-deep);
+  color: white;
+  border-color: var(--bsu-news-deep);
+  transform: translateY(-2px);
+  box-shadow: 0 8px 20px rgba(10, 46, 92, 0.25);
+}
+
+/* ── Section Title ── */
+.bsu-news-section-header {
+  max-width: 1300px;
+  margin: 20px auto 0;
+  padding: 0 20px;
+}
+.bsu-news-section-title {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  border-right: 4px solid var(--bsu-news-gold);
+  padding-right: 18px;
+}
+.bsu-news-section-title svg {
+  font-size: 1.8rem;
+  color: var(--bsu-news-gold);
+}
+.bsu-news-section-title h2 {
+  font-size: clamp(1.5rem, 3vw, 1.8rem);
+  font-weight: 700;
+  color: var(--bsu-news-deep);
+  margin: 0;
+}
+
+/* ── Grid ── */
+.bsu-news-grid {
+  max-width: 1300px;
+  margin: 40px auto;
+  padding: 0 20px;
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, 360px), 1fr));
+  gap: 30px;
+}
+
+/* ── Card ── */
+.bsu-news-card {
+  background: white;
+  border-radius: 28px;
+  overflow: hidden;
+  box-shadow: var(--bsu-news-shadow-card);
+  transition: all 0.35s var(--bsu-news-transition);
+  border: 1px solid var(--bsu-news-border);
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+}
+.bsu-news-card:hover {
+  transform: translateY(-8px);
+  box-shadow: var(--bsu-news-shadow-hover);
+}
+.bsu-news-card-img-link {
+  display: block;
+  text-decoration: none;
+}
+.bsu-news-card-img-wrap {
+  overflow: hidden;
+  position: relative;
+  aspect-ratio: 16 / 9;
+  background: var(--bsu-news-gray-light);
+}
+.bsu-news-card-img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform 0.5s ease;
+  display: block;
+}
+.bsu-news-card:hover .bsu-news-card-img {
+  transform: scale(1.06);
+}
+.bsu-news-card-category {
+  position: absolute;
+  top: 16px;
+  right: 16px;
+  background: var(--bsu-news-gold);
+  color: var(--bsu-news-deep);
+  padding: 6px 18px;
+  border-radius: 50px;
+  font-size: 0.75rem;
+  font-weight: 800;
+  letter-spacing: 0.3px;
+  backdrop-filter: blur(4px);
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.15);
+}
+.bsu-news-card-body {
+  padding: 24px 22px 22px;
+  display: flex;
+  flex-direction: column;
+  flex-grow: 1;
+}
+.bsu-news-card-meta {
+  display: flex;
+  align-items: center;
+  gap: 18px;
+  margin-bottom: 14px;
+  color: var(--bsu-news-gray-mid);
+  font-size: 0.8rem;
+  flex-wrap: wrap;
+}
+.bsu-news-card-meta svg {
+  margin-left: 6px;
+  color: var(--bsu-news-gold);
+}
+.bsu-news-card-title {
+  font-size: clamp(1.15rem, 2vw, 1.35rem);
+  font-weight: 700;
+  color: var(--bsu-news-deep);
+  margin: 0 0 12px;
+  line-height: 1.4;
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+.bsu-news-card-title a {
+  color: inherit;
+  text-decoration: none;
+  transition: color 0.2s;
+}
+.bsu-news-card-title a:hover {
+  color: var(--bsu-news-gold);
+}
+.bsu-news-card-excerpt {
+  color: #3e5a6d;
+  margin-bottom: 20px;
+  line-height: 1.65;
+  font-size: 0.9rem;
+  display: -webkit-box;
+  -webkit-line-clamp: 3;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+  flex-grow: 1;
+}
+.bsu-news-card-footer {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-top: auto;
+  border-top: 1px solid var(--bsu-news-gray-light);
+  padding-top: 18px;
+}
+.bsu-news-read-more {
+  color: var(--bsu-news-deep);
+  font-weight: 700;
+  text-decoration: none;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  transition: 0.2s;
+  font-size: 0.9rem;
+}
+.bsu-news-read-more:hover {
+  color: var(--bsu-news-gold);
+  gap: 12px;
+}
+.bsu-news-read-more svg {
+  transition: transform 0.2s;
+}
+.bsu-news-read-more:hover svg {
+  transform: translateX(-4px);
+}
+.bsu-news-share-btn {
+  color: var(--bsu-news-gray-mid);
+  cursor: pointer;
+  transition: 0.2s;
+  font-size: 1.1rem;
+  background: none;
+  border: none;
+  padding: 8px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 8px;
+}
+.bsu-news-share-btn:hover {
+  color: var(--bsu-news-deep);
+  background: var(--bsu-news-gold-light);
+}
+
+/* ── Skeleton ── */
+.bsu-news-skeleton-card {
+  pointer-events: none;
+}
+.bsu-news-skeleton {
+  background: linear-gradient(90deg, #e2e8f0 25%, #f1f5f9 50%, #e2e8f0 75%);
+  background-size: 200% 100%;
+  animation: bsuNewsShimmer 1.5s infinite;
+  border-radius: 8px;
+}
+.bsu-news-skeleton-img {
+  width: 100%;
+  aspect-ratio: 16 / 9;
+}
+.bsu-news-skeleton-line {
+  height: 18px;
+  margin-bottom: 12px;
+  width: 100%;
+}
+.bsu-news-skeleton-sm {
+  width: 30%;
+  height: 14px;
+}
+.bsu-news-skeleton-lg {
+  width: 85%;
+  height: 20px;
+}
+@keyframes bsuNewsShimmer {
+  0% { background-position: -100% 0; }
+  100% { background-position: 100% 0; }
+}
+
+/* ── Empty State ── */
+.bsu-news-empty {
+  text-align: center;
+  padding: 80px 20px;
+  background: white;
+  border-radius: 28px;
+  margin: 40px auto;
+  max-width: 600px;
+  box-shadow: var(--bsu-news-shadow-card);
+}
+.bsu-news-empty svg {
+  font-size: 4rem;
+  color: var(--bsu-news-gold);
+  margin-bottom: 20px;
+  opacity: 0.5;
+}
+.bsu-news-empty h3 {
+  font-size: 1.6rem;
+  color: var(--bsu-news-deep);
+  margin: 0 0 12px;
+  font-weight: 700;
+}
+.bsu-news-empty p {
+  color: var(--bsu-news-gray-mid);
+  font-size: 1rem;
+  margin: 0;
+}
+.bsu-news-empty-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  margin-top: 24px;
+  padding: 12px 28px;
+  background: var(--bsu-news-deep);
+  color: white;
+  border-radius: 50px;
+  text-decoration: none;
+  font-weight: 600;
+  transition: 0.2s;
+}
+.bsu-news-empty-link:hover {
+  background: var(--bsu-news-gold);
+  color: var(--bsu-news-deep);
+}
+.bsu-news-full-span {
+  grid-column: 1 / -1;
+}
+
+/* ── Article Details ── */
+.bsu-news-reading-progress {
+  position: fixed;
+  top: 0;
+  left: 0;
+  height: 4px;
+  background: linear-gradient(90deg, var(--bsu-news-gold), var(--bsu-news-deep));
+  z-index: 9999;
+  transition: width 0.1s ease;
+}
+.bsu-news-article-container {
+  max-width: 1000px;
+  margin: 30px auto 60px;
+  padding: 0 20px;
+}
+.bsu-news-breadcrumb {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font-size: 0.85rem;
+  color: var(--bsu-news-gray-mid);
+  margin-bottom: 20px;
+  flex-wrap: wrap;
+}
+.bsu-news-breadcrumb a {
+  color: var(--bsu-news-deep);
+  text-decoration: none;
+  font-weight: 500;
+  transition: 0.2s;
+}
+.bsu-news-breadcrumb a:hover {
+  color: var(--bsu-news-gold);
+}
+.bsu-news-breadcrumb svg {
+  font-size: 0.7rem;
+  opacity: 0.5;
+}
+.bsu-news-article-card {
+  background: white;
+  border-radius: 32px;
+  padding: 50px;
+  box-shadow: var(--bsu-news-shadow-card);
+  border: 1px solid var(--bsu-news-border);
+}
+.bsu-news-article-category {
+  display: inline-block;
+  background: var(--bsu-news-gold);
+  color: var(--bsu-news-deep);
+  padding: 8px 24px;
+  border-radius: 50px;
+  font-weight: 700;
+  font-size: 0.85rem;
+  margin-bottom: 25px;
+}
+.bsu-news-article-title {
+  font-size: clamp(1.8rem, 4vw, 2.4rem);
+  font-weight: 800;
+  color: var(--bsu-news-deep);
+  line-height: 1.35;
+  margin: 0 0 20px;
+}
+.bsu-news-article-meta {
+  display: flex;
+  gap: 30px;
+  flex-wrap: wrap;
+  margin-bottom: 35px;
+  padding-bottom: 25px;
+  border-bottom: 2px solid var(--bsu-news-gray-light);
+}
+.bsu-news-meta-item {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  color: var(--bsu-news-gray-mid);
+  font-size: 0.9rem;
+  font-weight: 500;
+}
+.bsu-news-meta-item svg {
+  color: var(--bsu-news-gold);
+}
+.bsu-news-article-image-wrap {
+  margin-bottom: 40px;
+  border-radius: 24px;
+  overflow: hidden;
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.1);
+}
+.bsu-news-article-image {
+  width: 100%;
+  max-height: 550px;
+  object-fit: cover;
+  display: block;
+}
+
+/* ── Article Body ── */
+.bsu-news-article-body {
+  font-family: "Cairo", sans-serif;
+  line-height: 1.85;
+  color: var(--bsu-news-gray-dark);
+  font-size: 1.05rem;
+  text-align: right;
+}
+.bsu-news-article-body h1,
+.bsu-news-article-body h2,
+.bsu-news-article-body h3,
+.bsu-news-article-body h4,
+.bsu-news-article-body h5,
+.bsu-news-article-body h6 {
+  color: var(--bsu-news-deep);
+  margin: 1.5em 0 0.75em;
+  font-weight: 700;
+}
+.bsu-news-article-body h1 {
+  font-size: 2rem;
+  border-right: 4px solid var(--bsu-news-gold);
+  padding-right: 16px;
+}
+.bsu-news-article-body h2 { font-size: 1.55rem; }
+.bsu-news-article-body h3 { font-size: 1.25rem; }
+.bsu-news-article-body p { margin-bottom: 1.2em; }
+.bsu-news-article-body a {
+  color: var(--bsu-news-gold);
+  text-decoration: underline;
+}
+.bsu-news-article-body a:hover { color: var(--bsu-news-deep); }
+.bsu-news-article-body blockquote {
+  border-right: 4px solid var(--bsu-news-gold);
+  background: #fffbeb;
+  padding: 20px 24px;
+  margin: 1.5rem 0;
+  font-style: italic;
+  color: #78583b;
+  border-radius: 0 16px 16px 0;
+}
+.bsu-news-article-body ul,
+.bsu-news-article-body ol {
+  padding-right: 1.8rem;
+  margin: 1rem 0 1.5rem;
+}
+.bsu-news-article-body li { margin-bottom: 0.6rem; }
+.bsu-news-article-body code {
+  background: var(--bsu-news-gray-light);
+  color: var(--bsu-news-deep);
+  padding: 2px 8px;
+  border-radius: 6px;
+  font-family: monospace;
+}
+.bsu-news-article-body pre {
+  background: var(--bsu-news-gray-dark);
+  color: #f8f8f8;
+  padding: 20px;
+  border-radius: 12px;
+  overflow-x: auto;
+}
+.bsu-news-article-body img {
+  max-width: 100%;
+  border-radius: 16px;
+  margin: 1.5rem 0;
+  box-shadow: 0 4px 16px rgba(0, 0, 0, 0.1);
+}
+.bsu-news-article-body table {
+  border-collapse: collapse;
+  width: 100%;
+  margin: 1.5rem 0;
+  border-radius: 12px;
+  overflow: hidden;
+}
+.bsu-news-article-body th {
+  background: var(--bsu-news-deep);
+  color: white;
+  padding: 12px 16px;
+  text-align: right;
+}
+.bsu-news-article-body td {
+  border: 1px solid var(--bsu-news-gray-light);
+  padding: 12px 16px;
+}
+.bsu-news-article-body tr:nth-child(even) td { background: #f8fafd; }
+
+/* ── Share Section ── */
+.bsu-news-share-section {
+  margin-top: 50px;
+  padding-top: 35px;
+  border-top: 2px solid var(--bsu-news-gray-light);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 20px;
+}
+.bsu-news-share-label {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font-weight: 600;
+  color: var(--bsu-news-deep);
+}
+.bsu-news-share-label svg { color: var(--bsu-news-gold); }
+.bsu-news-share-buttons {
+  display: flex;
+  gap: 14px;
+  flex-wrap: wrap;
+}
+.bsu-news-share-platform {
+  width: 48px;
+  height: 48px;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: white;
+  border: 2px solid var(--bsu-news-gray-light);
+  color: var(--bsu-news-gray-mid);
+  font-size: 1.2rem;
+  cursor: pointer;
+  transition: all 0.2s;
+}
+.bsu-news-share-platform:hover {
+  background: var(--bsu-news-deep);
+  color: white;
+  transform: translateY(-4px);
+  border-color: var(--bsu-news-deep);
+}
+.bsu-news-share-platform.fb:hover { background: #1877f2; border-color: #1877f2; }
+.bsu-news-share-platform.tw:hover { background: #1da1f2; border-color: #1da1f2; }
+.bsu-news-share-platform.li:hover { background: #0a66c2; border-color: #0a66c2; }
+.bsu-news-share-platform.wa:hover { background: #25d366; border-color: #25d366; }
+.bsu-news-copy-success {
+  background: var(--bsu-news-gold);
+  color: var(--bsu-news-deep);
+  padding: 8px 18px;
+  border-radius: 50px;
+  font-size: 0.85rem;
+  font-weight: 600;
+  animation: bsuNewsFadeInUp 0.3s ease;
+}
+
+/* ── Animations ── */
+@keyframes bsuNewsFadeInDown {
+  from { opacity: 0; transform: translateY(-20px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+@keyframes bsuNewsFadeInUp {
+  from { opacity: 0; transform: translateY(20px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+/* ── Responsive ── */
+@media (max-width: 768px) {
+  .bsu-news-hero { padding: 40px 20px 35px; }
+  .bsu-news-cat-btn { padding: 8px 18px; font-size: 0.85rem; }
+  .bsu-news-grid { grid-template-columns: 1fr; gap: 20px; padding: 0 16px; }
+  .bsu-news-card-body { padding: 18px 16px 16px; }
+  .bsu-news-article-card { padding: 30px 20px; border-radius: 20px; }
+  .bsu-news-article-title { font-size: 1.6rem; }
+  .bsu-news-article-meta { gap: 14px; }
+  .bsu-news-share-section { flex-direction: column; align-items: flex-start; }
+  .bsu-news-share-platform { width: 44px; height: 44px; }
+  .bsu-news-empty { padding: 60px 20px; }
+  .bsu-news-empty h3 { font-size: 1.3rem; }
+}
+@media (max-width: 480px) {
+  .bsu-news-hero { padding: 30px 16px 25px; }
+  .bsu-news-section-title svg { font-size: 1.4rem; }
+}

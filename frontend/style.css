@@ -1,0 +1,224 @@
+
+/* 1. Reset and box model */
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+:root {
+  --bg: #f3f5f9;
+  --surface: #ffffff;
+  --sidebar-bg: #172033;
+  --text: #202b3c;
+  --muted: #748094;
+  --primary: #536dfe;
+  --border: #e3e8f0;
+  --spacing: 20px;
+}
+
+body {
+  margin: 0;
+  font-family: Arial, sans-serif;
+  background: var(--bg);
+  color: var(--text);
+  background-color: rgb(14, 15, 35);
+}
+
+/* 2. Dashboard layout */
+/* TODO: Use Grid */
+
+.dashboard{
+    display: grid;
+    grid-template-columns: 200px 1fr;
+    gap: 10px;
+}
+.dashboard {
+    min-height: 100vh;
+  }
+  
+  .sidebar {
+    padding: 24px 16px;
+  }
+
+/* 3. Sidebar */
+/* TODO: Use Flexbox */
+.sidebar{
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+}
+.navigation{
+    display: flex;
+    align-items: stretch;
+    gap: 8px;
+    flex-direction: column;
+    justify-content: space-between;
+    
+}
+
+
+/* 4. Topbar */
+/* TODO: Align title and profile button */
+.topbar , .sidebar , article{
+    background-color: rgb(27, 26, 58);
+}
+
+.topbar{
+    width: 100%;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    
+
+}
+
+.stats{
+    display: grid;
+    width: 100%;
+    grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+    gap: 5px;
+
+}
+
+.main-content{
+    display: flex;
+    flex-direction: column;
+    gap: 2%;
+}
+.stat-card{
+    position: relative;
+    
+    border-radius: 5px;
+    display: grid;
+    grid-template-rows: repeat(2,1fr);
+    padding: 5px;
+}
+.badge{
+    position: absolute;
+    top: 0%;
+    right: 0%;
+}
+h1 , h2{
+    color: rgb(120, 125, 189);
+}
+p{
+    color: rgb(101, 101, 127);
+}
+.projects{
+    display: flex;
+    flex-direction: column;
+}
+.section-header{
+    display: flex;
+    width: 80%;
+    align-items: center;
+    align-self: center;
+    justify-content: space-between;
+}
+
+.project-grid{
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+    gap: 5px;
+}
+/* 5. Statistics cards */
+/* TODO: Use Grid */
+
+/* 6. Project cards */
+/* TODO: Use responsive Grid */
+
+/* 7. Positioning */
+/* TODO: Position each badge inside its stat card */
+
+/* 8. Hover and focus states */
+/* TODO */
+
+/* 9. Responsive layout */
+/* TODO: Add a media query */
+.dashboard {
+    display: grid;
+    grid-template-columns: 220px minmax(0, 1fr);
+    gap: 16px;
+    min-height: 100vh;
+  }
+  
+  .sidebar {
+    background-color: var(--sidebar-bg);
+    padding: 24px 16px;
+    display: flex;
+    flex-direction: column;
+    gap: 24px;
+    min-width: 0;
+  }
+  
+  .navigation {
+    display: flex;
+    flex-direction: column;
+    align-items: stretch;
+    gap: 8px;
+  }
+  
+  .navigation a {
+    display: block;
+    padding: 12px;
+    text-decoration: none;
+    color: #ffffff;
+    border-radius: 8px;
+  }
+  
+  .navigation a:hover {
+    background-color: rgb(255 255 255 / 10%);
+  }
+  
+  .sidebar-footer {
+    margin-top: auto;
+  }
+
+
+
+/* Tablets */
+@media (max-width: 900px) {
+    .dashboard {
+      grid-template-columns: 180px minmax(0, 1fr);
+      gap: 12px;
+    }
+  
+    .sidebar {
+      padding: 20px 12px;
+    }
+  }
+  
+  /* Mobile */
+  @media (max-width: 600px) {
+    .dashboard {
+      grid-template-columns: minmax(0, 1fr);
+      gap: 0;
+    }
+  
+    .sidebar {
+      padding: 16px;
+      gap: 16px;
+    }
+  
+    .navigation {
+      flex-direction: row;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+  
+    .navigation a {
+      flex: 1 1 auto;
+      text-align: center;
+    }
+  
+    .sidebar-footer {
+      margin-top: 0;
+    }
+  
+    .main-content {
+      min-width: 0;
+      padding: 16px;
+    }
+  }
+  

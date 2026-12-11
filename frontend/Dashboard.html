@@ -1,0 +1,94 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Developer Dashboard</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="dashboard">
+
+    <aside class="sidebar">
+      <a class="brand" href="/">DevSpace</a>
+
+      <nav aria-label="Dashboard navigation" class="navigation">
+        <a class="active" href="#overview">Overview</a>
+        <a href="#projects">Projects</a>
+        <a href="#tasks">My Tasks</a>
+        <a href="#settings">Settings</a>
+      </nav>
+
+      <footer class="sidebar-footer">
+        <p>Developer Workspace</p>
+      </footer>
+    </aside>
+
+    <main class="main-content" id="overview">
+      <header class="topbar">
+        <div>
+          <h1>Dashboard</h1>
+          <p>Welcome back, Mohamed!</p>
+        </div>
+
+        <button class="profile-button" type="button">
+          MA
+        </button>
+      </header>
+
+      <section class="stats" aria-label="Project statistics">
+        <article class="stat-card">
+          <p>Projects</p>
+          <h2>12</h2>
+          <span class="badge">+2 this month</span>
+        </article>
+
+        <article class="stat-card">
+          <p>Completed Tasks</p>
+          <h2>48</h2>
+          <span class="badge">+12 this week</span>
+        </article>
+
+        <article class="stat-card">
+          <p>Pending Tasks</p>
+          <h2>7</h2>
+          <span class="badge warning">Needs attention</span>
+        </article>
+      </section>
+
+      <section class="projects" id="projects">
+        <header class="section-header">
+          <h2>Recent Projects</h2>
+          <a href="#projects">View all</a>
+        </header>
+
+        <div class="project-grid">
+          <article class="project-card">
+            <h3>E-Commerce</h3>
+            <p>Next.js product management app.</p>
+            <span>React · Next.js</span>
+          </article>
+
+          <article class="project-card">
+            <h3>Student Portal</h3>
+            <p>Manage courses and assignments.</p>
+            <span>Laravel · MySQL</span>
+          </article>
+
+          <article class="project-card">
+            <h3>Network Monitor</h3>
+            <p>Monitor devices and connectivity.</p>
+            <span>Networking · Linux</span>
+          </article>
+        </div>
+      </section>
+
+      <footer class="page-footer">
+        <p>DevSpace © 2026</p>
+      </footer>
+    </main>
+
+  </div>
+</body>
+</html>

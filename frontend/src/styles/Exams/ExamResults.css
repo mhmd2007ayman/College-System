@@ -1,0 +1,197 @@
+@import url('https://fonts.googleapis.com/css2?family=Cairo:wght@400;500;600;700;800&display=swap');
+
+.bsu-results-page {
+  --res-deep: #0a2e5c;
+  --res-gold: #c9a03d;
+  --res-bg: #f5f9ff;
+  direction: rtl;
+  background: var(--res-bg);
+  min-height: 100vh;
+  font-family: 'Cairo', sans-serif;
+}
+
+.bsu-results-main {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 2rem 1.5rem;
+}
+
+.bsu-results-container {
+  background: white;
+  border-radius: 32px;
+  box-shadow: 0 20px 40px rgba(10, 46, 92, 0.08);
+  padding: 2rem;
+}
+
+.bsu-results-header {
+  margin-bottom: 2rem;
+  padding-bottom: 1rem;
+  border-bottom: 2px solid #e9edf2;
+}
+
+.bsu-results-back {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  background: var(--res-gold);
+  color: var(--res-deep);
+  padding: 0.5rem 1.2rem;
+  border-radius: 40px;
+  text-decoration: none;
+  font-weight: 600;
+  margin-bottom: 1rem;
+  transition: 0.2s;
+}
+
+.bsu-results-back:hover {
+  transform: translateX(-4px);
+}
+
+.bsu-results-header h1 {
+  font-size: 1.8rem;
+  color: var(--res-deep);
+  margin: 0.5rem 0;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.bsu-results-subtitle {
+  color: #64748b;
+  margin: 0;
+}
+
+/* Stats */
+.bsu-stats-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+  gap: 1rem;
+  margin-bottom: 2rem;
+}
+
+.bsu-stat-card {
+  background: linear-gradient(135deg, #f8fafd 0%, #eef3fb 100%);
+  border-radius: 20px;
+  padding: 1.5rem;
+  text-align: center;
+  border: 1px solid rgba(10, 46, 92, 0.06);
+}
+
+.bsu-stat-card svg {
+  font-size: 1.8rem;
+  color: var(--res-gold);
+  margin-bottom: 0.5rem;
+}
+
+.bsu-stat-value {
+  display: block;
+  font-size: 1.6rem;
+  font-weight: 800;
+  color: var(--res-deep);
+}
+
+.bsu-stat-label {
+  font-size: 0.85rem;
+  color: #64748b;
+}
+
+/* Table */
+.bsu-results-table-wrap {
+  overflow-x: auto;
+}
+
+.bsu-results-table {
+  width: 100%;
+  border-collapse: collapse;
+}
+
+.bsu-results-table th {
+  background: var(--res-deep);
+  color: white;
+  padding: 1rem;
+  font-weight: 600;
+  text-align: right;
+}
+
+.bsu-results-table td {
+  padding: 1rem;
+  border-bottom: 1px solid #e9edf2;
+}
+
+.bsu-results-student {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.bsu-results-student img {
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  object-fit: cover;
+}
+
+.bsu-results-score {
+  font-weight: 700;
+  color: var(--res-deep);
+}
+
+.bsu-results-percentage {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.bsu-results-bar {
+  height: 8px;
+  background: var(--res-gold);
+  border-radius: 4px;
+  transition: width 0.5s ease;
+}
+
+.bsu-results-status {
+  padding: 0.3rem 0.8rem;
+  border-radius: 50px;
+  font-size: 0.8rem;
+  font-weight: 600;
+}
+
+.bsu-results-status.pass {
+  background: #dcfce7;
+  color: #166534;
+}
+
+.bsu-results-status.fail {
+  background: #fee2e2;
+  color: #991b1b;
+}
+
+.bsu-results-top {
+  background: rgba(201, 160, 61, 0.05);
+}
+
+.bsu-results-empty {
+  text-align: center;
+  padding: 3rem;
+  color: #64748b;
+}
+
+.bsu-results-loading {
+  text-align: center;
+  padding: 5rem;
+}
+
+.spin-icon {
+  animation: spin 0.8s linear infinite;
+  font-size: 2.5rem;
+  color: var(--res-gold);
+}
+
+@keyframes spin {
+  to { transform: rotate(360deg); }
+}
+
+@media (max-width: 768px) {
+  .bsu-results-container { padding: 1rem; }
+  .bsu-results-table th, .bsu-results-table td { padding: 0.75rem 0.5rem; font-size: 0.85rem; }
+}

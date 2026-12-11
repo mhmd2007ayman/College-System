@@ -1,0 +1,445 @@
+/* ============================================
+   HOME STUDENT STYLES - معزولة بالكامل
+   ============================================ */
+
+.home-student-page {
+  --btu-deep: #0a2e5c;
+  --btu-blue: #1e4a7a;
+  --btu-sky: #3a7ca5;
+  --btu-gold: #c9a03d;
+  --btu-light-bg: #f5f9fe;
+  --btu-white: #ffffff;
+  --btu-gray: #f0f4fa;
+  --text-dark: #1e2f44;
+  --text-soft: #3e5670;
+  --border-soft: #e0e8f0;
+  --shadow-card: 0 10px 25px -8px rgba(10, 46, 92, 0.08);
+  --shadow-hover: 0 15px 30px -12px rgba(10, 46, 92, 0.15);
+
+   direction: rtl;
+}
+
+/* رأس الطالب */
+.home-student-page .student-header {
+  background: linear-gradient(135deg, var(--btu-deep), var(--btu-blue));
+  color: white;
+  padding: 1.8rem 0 1.2rem 0;
+  border-radius: 0 0 30px 30px;
+  box-shadow: var(--shadow-card);
+}
+
+.home-student-page .student-avatar {
+  width: 70px;
+  height: 70px;
+  background: var(--btu-gold);
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 2rem;
+  font-weight: 700;
+  color: var(--btu-deep);
+  border: 3px solid white;
+  overflow: hidden;
+}
+
+/* بطاقات الإحصائيات */
+.home-student-page .stat-card-dynamic {
+  background: white;
+  border-radius: 20px;
+  padding: 1rem;
+  text-align: center;
+  box-shadow: var(--shadow-card);
+  transition: transform 0.2s;
+  height: 100%;
+}
+
+.home-student-page .stat-card-dynamic:hover {
+  transform: translateY(-5px);
+  box-shadow: var(--shadow-hover);
+}
+
+.home-student-page .stat-icon {
+  font-size: 2rem;
+  margin-bottom: 0.5rem;
+}
+
+.home-student-page .stat-number {
+  font-size: 1.8rem;
+  font-weight: 700;
+}
+
+.home-student-page .stat-title {
+  font-size: 0.9rem;
+  font-weight: 600;
+  margin-top: 0.3rem;
+}
+
+.home-student-page .stat-desc {
+  font-size: 0.7rem;
+  color: #6c757d;
+}
+
+.home-student-page .stat-card-dynamic.success .stat-number { color: #28a745; }
+.home-student-page .stat-card-dynamic.warning .stat-number { color: #ffc107; }
+.home-student-page .stat-card-dynamic.info .stat-number { color: #17a2b8; }
+.home-student-page .stat-card-dynamic.primary .stat-number { color: #007bff; }
+.home-student-page .stat-card-dynamic.gold .stat-number { color: var(--btu-gold); }
+
+/* بطاقات التنقل */
+.home-student-page .dashboard-card {
+  background: var(--btu-white);
+  border-radius: 24px;
+  padding: 1.5rem 1rem;
+  box-shadow: var(--shadow-card);
+  transition: all 0.25s ease;
+  height: 100%;
+  text-align: center;
+  border-bottom: 4px solid var(--btu-gold);
+}
+
+.home-student-page .dashboard-card:hover {
+  transform: translateY(-5px);
+  box-shadow: var(--shadow-hover);
+}
+
+.home-student-page .card-icon {
+  width: 70px;
+  height: 70px;
+  background: rgba(201, 160, 61, 0.08);
+  border-radius: 24px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin: 0 auto 1rem auto;
+}
+
+.home-student-page .card-icon svg {
+  width: 40px;
+  height: 40px;
+  stroke: var(--btu-gold);
+}
+
+.home-student-page .card-title {
+  font-size: 1.3rem;
+  font-weight: 700;
+  color: var(--btu-deep);
+  margin-bottom: 0.3rem;
+}
+
+.home-student-page .card-link {
+  display: inline-block;
+  margin-top: 1rem;
+  padding: 0.4rem 1.5rem;
+  background: var(--btu-deep);
+  color: white;
+  text-decoration: none;
+  border-radius: 40px;
+  font-weight: 600;
+  font-size: 0.85rem;
+  transition: 0.2s;
+}
+
+.home-student-page .card-link:hover {
+  background: var(--btu-gold);
+  color: var(--btu-deep);
+}
+
+/* العناوين */
+.home-student-page .section-title {
+  font-size: 1.8rem;
+  font-weight: 700;
+  color: var(--btu-deep);
+  margin: 1.5rem 0 1rem 0;
+  position: relative;
+}
+
+.home-student-page .section-title::after {
+  content: "";
+  position: absolute;
+  bottom: -8px;
+  right: 0;
+  width: 60px;
+  height: 3px;
+  background: var(--btu-gold);
+  border-radius: 4px;
+}
+
+/* بطاقات الواجبات (CoursesSection) */
+.home-student-page .assignment-card {
+  background: white;
+  border-radius: 20px;
+  padding: 1rem;
+  box-shadow: var(--shadow-card);
+  transition: 0.2s;
+  height: 100%;
+  border-right: 4px solid var(--btu-gold);
+}
+
+.home-student-page .assignment-card:hover {
+  transform: translateY(-4px);
+  box-shadow: var(--shadow-hover);
+}
+
+.home-student-page .assignment-card-icon {
+  font-size: 2rem;
+  margin-bottom: 0.5rem;
+  text-align: center;
+}
+
+.home-student-page .assignment-title {
+  font-size: 1rem;
+  font-weight: 700;
+  color: var(--btu-deep);
+  margin-bottom: 0.5rem;
+}
+
+.home-student-page .assignment-description {
+  font-size: 0.85rem;
+  color: #555;
+  margin-bottom: 0.8rem;
+  line-height: 1.4;
+}
+
+.home-student-page .assignment-meta {
+  font-size: 0.75rem;
+  color: #888;
+  margin: 0.5rem 0;
+}
+
+.home-student-page .assignment-link {
+  display: inline-block;
+  background: var(--btu-gold);
+  color: var(--btu-deep);
+  padding: 0.3rem 1rem;
+  border-radius: 40px;
+  font-weight: 600;
+  font-size: 0.8rem;
+  text-decoration: none;
+  transition: 0.2s;
+  text-align: center;
+}
+
+/* بطاقات الامتحانات */
+.home-student-page .exam-card-upcoming,
+.home-student-page .exam-card-result {
+  background: white;
+  border-radius: 20px;
+  padding: 1rem;
+  box-shadow: var(--shadow-card);
+  height: 100%;
+  transition: 0.2s;
+}
+
+.home-student-page .exam-card-upcoming:hover,
+.home-student-page .exam-card-result:hover {
+  transform: translateY(-4px);
+  box-shadow: var(--shadow-hover);
+}
+
+.home-student-page .exam-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  border-bottom: 1px solid #eee;
+  padding-bottom: 0.5rem;
+  margin-bottom: 0.5rem;
+}
+
+.home-student-page .exam-header h5 {
+  font-size: 1rem;
+  font-weight: 700;
+  margin: 0;
+}
+
+.home-student-page .exam-body p {
+  font-size: 0.8rem;
+  margin-bottom: 0.3rem;
+}
+
+.home-student-page .exam-footer {
+  margin-top: 0.8rem;
+  text-align: left;
+}
+
+.home-student-page .btn-exam-start,
+.home-student-page .btn-exam-details {
+  background: var(--btu-deep);
+  color: white;
+  padding: 0.3rem 1rem;
+  border-radius: 40px;
+  font-size: 0.75rem;
+  text-decoration: none;
+  display: inline-block;
+  transition: 0.2s;
+}
+
+.home-student-page .btn-exam-start:hover,
+.home-student-page .btn-exam-details:hover {
+  background: var(--btu-gold);
+  color: var(--btu-deep);
+}
+
+/* الواجبات القادمة */
+.home-student-page .assignment-card-upcoming {
+  background: white;
+  border-radius: 16px;
+  padding: 1rem;
+  box-shadow: 0 2px 8px rgba(0,0,0,0.05);
+  height: 100%;
+  transition: 0.2s;
+}
+
+.home-student-page .assignment-card-upcoming:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 8px 16px rgba(0,0,0,0.1);
+}
+
+.home-student-page .assignment-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  border-bottom: 1px solid #eee;
+  padding-bottom: 0.5rem;
+  margin-bottom: 0.5rem;
+}
+
+.home-student-page .btn-assignment-start {
+  background: #17a2b8;
+  color: white;
+  padding: 0.3rem 1rem;
+  border-radius: 40px;
+  font-size: 0.8rem;
+  text-decoration: none;
+  display: inline-block;
+}
+
+/* الأزرار */
+.home-student-page .btn-gold {
+  background: var(--btu-gold);
+  color: var(--btu-deep);
+  border: none;
+  border-radius: 40px;
+  padding: 0.5rem 1rem;
+  font-weight: 600;
+  transition: 0.2s;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+}
+
+.home-student-page .btn-gold:hover {
+  background: var(--btu-deep);
+  color: white;
+}
+
+.home-student-page .btn-outline-gold {
+  background: transparent;
+  border: 2px solid var(--btu-gold);
+  color: var(--btu-deep);
+  padding: 0.4rem 1rem;
+  border-radius: 40px;
+  font-weight: 600;
+  text-decoration: none;
+  transition: 0.2s;
+  display: inline-block;
+}
+
+/* المودالات (معزولة داخل نطاق الصفحة باستخدام Portal) */
+.home-student-page .modal-overlay {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background-color: rgba(0, 0, 0, 0.6);
+  backdrop-filter: blur(3px);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 1050;
+}
+
+.home-student-page .modal-content {
+  background: white;
+  border-radius: 24px;
+  width: 90%;
+  max-width: 450px;
+  box-shadow: 0 25px 50px rgba(0, 0, 0, 0.2);
+  overflow: hidden;
+}
+
+.home-student-page .modal-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 1rem 1.5rem;
+  background: #f8f9fa;
+  border-bottom: 1px solid #e9ecef;
+}
+
+.home-student-page .modal-close {
+  background: none;
+  border: none;
+  font-size: 28px;
+  cursor: pointer;
+  color: #adb5bd;
+  transition: color 0.2s;
+}
+
+.home-student-page .modal-close:hover {
+  color: #dc3545;
+}
+
+.home-student-page .modal-body {
+  padding: 1.5rem;
+}
+
+.home-student-page .modal-footer {
+  padding: 1rem 1.5rem;
+  background: #f8f9fa;
+  border-top: 1px solid #e9ecef;
+  display: flex;
+  justify-content: flex-end;
+  gap: 12px;
+}
+
+.home-student-page .form-control {
+  width: 100%;
+  padding: 10px 12px;
+  font-size: 1rem;
+  border: 1px solid #ced4da;
+  border-radius: 12px;
+}
+
+/* Progress Bar */
+.home-student-page .progress {
+  height: 6px;
+  border-radius: 10px;
+  background-color: #e9ecef;
+}
+
+.home-student-page .progress-bar {
+  background-color: var(--btu-gold);
+  border-radius: 10px;
+}
+
+/* استجابة */
+@media (max-width: 992px) {
+  .home-student-page .stat-card-dynamic .stat-number { font-size: 1.4rem; }
+  .home-student-page .stat-title { font-size: 0.8rem; }
+}
+
+@media (max-width: 768px) {
+  .home-student-page .student-avatar { width: 55px; height: 55px; font-size: 1.5rem; }
+  .home-student-page .section-title { font-size: 1.5rem; }
+  .home-student-page .card-title { font-size: 1.1rem; }
+}
+
+@media (max-width: 576px) {
+  .home-student-page .stat-card-dynamic .stat-number { font-size: 1.2rem; }
+  .home-student-page .stat-icon { font-size: 1.5rem; }
+  .home-student-page .dashboard-card { padding: 1rem; }
+}

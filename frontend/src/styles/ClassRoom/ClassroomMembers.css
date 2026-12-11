@@ -1,0 +1,308 @@
+/* ============================================
+   صفحة قائمة الطلاب والمساعدين - معزولة بالكامل
+   ============================================ */
+/* ============================================================
+   BSU Classroom Members — معزول بالكامل
+   ============================================================ */
+@import url('https://fonts.googleapis.com/css2?family=Cairo:wght@400;500;600;700;800&display=swap');
+
+.bsu-members-page {
+  --bsu-mem-deep: #0a2e5c;
+  --bsu-mem-gold: #c9a03d;
+  --bsu-mem-gray-bg: #f8fafc;
+  --bsu-mem-card-shadow: 0 10px 25px -5px rgba(0, 0, 0, 0.05);
+  --bsu-mem-hover-shadow: 0 20px 30px -10px rgba(10, 46, 92, 0.1);
+  
+  direction: rtl;
+  background: linear-gradient(145deg, #f5f9ff 0%, #eef2f8 100%);
+  min-height: 100vh;
+  font-family: 'Cairo', sans-serif;
+}
+
+.bsu-members-main {
+  max-width: 1300px;
+  margin: 0 auto;
+  padding: 2rem 1.5rem 4rem;
+}
+
+.bsu-members-container {
+  background: white;
+  border-radius: 36px;
+  box-shadow: 0 20px 35px -12px rgba(0, 0, 0, 0.08);
+  overflow: hidden;
+  padding: 2rem;
+}
+
+/* ── Header ── */
+.bsu-members-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 1rem;
+  margin-bottom: 2rem;
+  padding-bottom: 1rem;
+  border-bottom: 2px solid #e9edf2;
+}
+
+.bsu-members-back {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  background: var(--bsu-mem-gold);
+  color: var(--bsu-mem-deep);
+  padding: 0.5rem 1.2rem;
+  border-radius: 40px;
+  text-decoration: none;
+  font-weight: 600;
+  font-size: 0.9rem;
+  transition: all 0.2s ease;
+}
+
+.bsu-members-back:hover {
+  background: #b88a2e;
+  transform: translateX(-4px);
+}
+
+.bsu-members-back svg {
+  font-size: 0.9rem;
+}
+
+.bsu-members-header h1 {
+  font-size: 1.8rem;
+  font-weight: 700;
+  color: var(--bsu-mem-deep);
+  margin: 0;
+  display: flex;
+  align-items: baseline;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+
+.bsu-members-header h1 > svg {
+  color: var(--bsu-mem-gold);
+  font-size: 1.5rem;
+}
+
+.bsu-members-class-name {
+  font-size: 1rem;
+  font-weight: 500;
+  background: #f0f4fa;
+  padding: 0.3rem 1rem;
+  border-radius: 50px;
+  color: #3e5a6d;
+}
+
+/* ── Loading ── */
+.bsu-members-loading {
+  text-align: center;
+  padding: 4rem 2rem;
+}
+
+.bsu-members-spin {
+  animation: bsuMembersSpin 0.8s linear infinite;
+  font-size: 2.5rem;
+  color: var(--bsu-mem-gold);
+  margin-bottom: 1rem;
+}
+
+@keyframes bsuMembersSpin {
+  to { transform: rotate(360deg); }
+}
+
+.bsu-members-loading p {
+  color: #64748b;
+  font-size: 1rem;
+}
+
+/* ── Empty State ── */
+.bsu-members-empty {
+  text-align: center;
+  padding: 4rem 2rem;
+}
+
+.bsu-members-empty > svg {
+  font-size: 4rem;
+  color: #cbd5e1;
+  margin-bottom: 1rem;
+}
+
+.bsu-members-empty h3 {
+  font-size: 1.5rem;
+  color: var(--bsu-mem-deep);
+  margin: 0 0 0.5rem;
+}
+
+.bsu-members-empty p {
+  color: #64748b;
+  font-size: 1rem;
+}
+
+/* ── Grid ── */
+.bsu-members-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(320px, 1fr));
+  gap: 1.5rem;
+}
+
+/* ── Member Card ── */
+.bsu-member-card {
+  background: white;
+  border-radius: 24px;
+  box-shadow: var(--bsu-mem-card-shadow);
+  border: 1px solid #edf2f7;
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  padding: 1rem 1.2rem;
+  transition: all 0.25s ease;
+}
+
+.bsu-member-card:hover {
+  transform: translateY(-3px);
+  box-shadow: var(--bsu-mem-hover-shadow);
+  border-color: rgba(201, 160, 61, 0.3);
+}
+
+.bsu-member-avatar {
+  width: 70px;
+  height: 70px;
+  border-radius: 50%;
+  object-fit: cover;
+  border: 3px solid var(--bsu-mem-gold);
+  background: #f1f5f9;
+  flex-shrink: 0;
+}
+
+.bsu-member-info {
+  flex: 1;
+  min-width: 0;
+}
+
+.bsu-member-info h4 {
+  margin: 0 0 4px;
+  font-size: 1.1rem;
+  font-weight: 700;
+  color: var(--bsu-mem-deep);
+}
+
+.bsu-member-email {
+  margin: 0 0 6px;
+  font-size: 0.8rem;
+  color: #5c6e86;
+  word-break: break-all;
+  display: flex;
+  align-items: center;
+  gap: 4px;
+}
+
+.bsu-member-email svg {
+  font-size: 0.75rem;
+  color: var(--bsu-mem-gold);
+}
+
+.bsu-member-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  background: rgba(10, 46, 92, 0.1);
+  color: var(--bsu-mem-deep);
+  padding: 0.2rem 0.8rem;
+  border-radius: 50px;
+  font-size: 0.7rem;
+  font-weight: 600;
+}
+
+.bsu-member-badge svg {
+  font-size: 0.7rem;
+}
+
+/* ── Remove Button ── */
+.bsu-member-remove {
+  background: rgba(220, 53, 69, 0.1);
+  border: none;
+  color: #dc3545;
+  padding: 0.5rem 0.9rem;
+  border-radius: 40px;
+  font-size: 0.8rem;
+  font-weight: 600;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  cursor: pointer;
+  transition: all 0.2s ease;
+  flex-shrink: 0;
+}
+
+.bsu-member-remove:hover:not(:disabled) {
+  background: #dc3545;
+  color: white;
+  transform: scale(1.02);
+}
+
+.bsu-member-remove:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+}
+
+.bsu-member-remove svg {
+  font-size: 0.85rem;
+}
+
+/* ── Swal RTL Custom ── */
+.swal-rtl {
+  direction: rtl;
+  font-family: 'Cairo', sans-serif !important;
+}
+
+.swal-rtl .swal2-title {
+  font-size: 1.4rem;
+  font-weight: 700;
+}
+
+.swal-rtl .swal2-html-container {
+  font-size: 1rem;
+}
+
+.swal-rtl .swal2-confirm,
+.swal-rtl .swal2-cancel {
+  font-family: 'Cairo', sans-serif !important;
+  font-weight: 600;
+  padding: 0.6rem 1.5rem;
+  border-radius: 30px;
+}
+
+/* ── Responsive ── */
+@media (max-width: 768px) {
+  .bsu-members-main {
+    padding: 1rem;
+  }
+  .bsu-members-container {
+    padding: 1.2rem;
+    border-radius: 24px;
+  }
+  .bsu-members-header {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+  .bsu-members-header h1 {
+    font-size: 1.3rem;
+  }
+  .bsu-members-grid {
+    grid-template-columns: 1fr;
+  }
+  .bsu-member-card {
+    flex-wrap: wrap;
+    justify-content: center;
+    text-align: center;
+  }
+  .bsu-member-avatar {
+    width: 60px;
+    height: 60px;
+  }
+  .bsu-member-remove {
+    width: 100%;
+    justify-content: center;
+    margin-top: 0.5rem;
+  }
+}

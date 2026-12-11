@@ -1,0 +1,595 @@
+/* ============================================
+   EXAMS STYLES - معزولة تحت .exams-page-wrapper
+   ============================================ */
+/* Exams.css (كاملاً مع إضافات الصور) */
+@import url('https://fonts.googleapis.com/css2?family=Cairo:wght@400;500;600;700;800&display=swap');
+
+.exams-page-wrapper {
+  --btu-deep: #0a2e5c;
+  --btu-blue: #1e4a7a;
+  --btu-sky: #3a7ca5;
+  --btu-gold: #c9a03d;
+  --btu-light-bg: #f5f9fe;
+  --btu-white: #ffffff;
+  --btu-gray: #f0f4fa;
+  --text-dark: #1e2f44;
+  --text-soft: #3e5670;
+  --border-soft: #e0e8f0;
+  --shadow-card: 0 15px 30px -8px rgba(10, 46, 92, 0.08);
+  --shadow-hover: 0 20px 35px -12px rgba(10, 46, 92, 0.15);
+  --success-green: #28a745;
+  --warning-orange: #fd7e14;
+  --danger-red: #dc3545;
+  direction: rtl;
+  font-family: 'Cairo', sans-serif;
+}
+
+.exams-page-wrapper .exams-manager {
+  background-color: var(--btu-light-bg);
+  color: var(--text-dark);
+  line-height: 1.6;
+  min-height: 100vh;
+  padding: 1.5rem 2rem;
+}
+
+.exams-page-wrapper .exams-tabs {
+  display: flex;
+  gap: 1rem;
+  margin: 0 0 2rem 0;
+  flex-wrap: wrap;
+  border-bottom: 2px solid var(--border-soft);
+  padding-bottom: 0.5rem;
+}
+
+.exams-page-wrapper .tab-btn {
+  background: transparent;
+  border: none;
+  padding: 0.7rem 1.8rem;
+  font-weight: 600;
+  font-size: 1rem;
+  border-radius: 40px;
+  transition: 0.2s;
+  cursor: pointer;
+  color: var(--text-soft);
+}
+
+.exams-page-wrapper .tab-btn.active {
+  background: var(--btu-gold);
+  color: var(--btu-deep);
+  box-shadow: 0 4px 12px rgba(201, 160, 61, 0.2);
+}
+
+.exams-page-wrapper .tab-btn:hover:not(.active) {
+  background: rgba(201, 160, 61, 0.1);
+  color: var(--btu-deep);
+}
+
+.exams-page-wrapper .btn-gold {
+  background: var(--btu-gold);
+  color: var(--btu-deep);
+  border: none;
+  border-radius: 50px;
+  padding: 0.5rem 1.5rem;
+  font-weight: 600;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  transition: 0.2s;
+  cursor: pointer;
+  border: 2px solid transparent;
+}
+
+.exams-page-wrapper .btn-gold:hover {
+  background: var(--btu-deep);
+  color: white;
+  transform: translateY(-2px);
+}
+
+.exams-page-wrapper .btn-outline-gold {
+  border: 2px solid var(--btu-gold);
+  color: var(--btu-deep);
+  border-radius: 50px;
+  padding: 0.4rem 1.5rem;
+  font-weight: 600;
+  background: transparent;
+  transition: 0.2s;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.exams-page-wrapper .btn-outline-gold:hover {
+  background: var(--btu-gold);
+  color: var(--btu-deep);
+  transform: translateY(-2px);
+}
+
+.exams-page-wrapper .exam-card {
+  background: var(--btu-white);
+  border-radius: 30px;
+  padding: 1.5rem;
+  box-shadow: var(--shadow-card);
+  border-right: 6px solid var(--btu-gold);
+  margin-bottom: 1.5rem;
+  transition: 0.2s;
+}
+
+.exams-page-wrapper .exam-card:hover {
+  transform: translateX(-5px);
+  box-shadow: var(--shadow-hover);
+}
+
+.exams-page-wrapper .exam-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 1rem;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+}
+
+.exams-page-wrapper .exam-title {
+  font-size: 1.5rem;
+  font-weight: 700;
+  color: var(--btu-deep);
+  margin: 0;
+}
+
+.exams-page-wrapper .exam-code {
+  background: var(--btu-gold);
+  color: var(--btu-deep);
+  padding: 0.2rem 1.2rem;
+  border-radius: 50px;
+  font-weight: 700;
+  font-family: monospace;
+  font-size: 1rem;
+}
+
+.exams-page-wrapper .exam-body p {
+  margin: 0.4rem 0;
+}
+
+.exams-page-wrapper .exam-form {
+  background: var(--btu-white);
+  border-radius: 40px;
+  padding: 2rem;
+  box-shadow: var(--shadow-card);
+  margin: 1.5rem 0;
+}
+
+.exams-page-wrapper .form-label {
+  font-weight: 600;
+  color: var(--btu-deep);
+  margin-bottom: 0.5rem;
+  display: block;
+}
+
+.exams-page-wrapper .form-control,
+.exams-page-wrapper .form-select {
+  border-radius: 20px;
+  border: 2px solid var(--border-soft);
+  padding: 0.7rem 1.2rem;
+  font-family: 'Cairo', sans-serif;
+  background-color: var(--btu-gray);
+  width: 100%;
+  transition: 0.2s;
+}
+
+.exams-page-wrapper .form-control:focus,
+.exams-page-wrapper .form-select:focus {
+  outline: none;
+  border-color: var(--btu-gold);
+  background-color: var(--btu-white);
+  box-shadow: 0 0 0 3px rgba(201, 160, 61, 0.2);
+}
+
+.exams-page-wrapper .questions-section {
+  background: var(--btu-gray);
+  border-radius: 40px;
+  padding: 2rem;
+  margin: 2rem 0;
+}
+
+.exams-page-wrapper .question-card {
+  background: var(--btu-white);
+  border-radius: 30px;
+  padding: 1.5rem;
+  margin-bottom: 1.5rem;
+  border-right: 6px solid var(--btu-gold);
+  box-shadow: var(--shadow-card);
+  transition: all 0.2s;
+}
+
+.exams-page-wrapper .question-card:hover {
+  transform: translateX(-3px);
+  box-shadow: var(--shadow-hover);
+}
+
+.exams-page-wrapper .question-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 1rem;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+}
+
+.exams-page-wrapper .question-type-badge {
+  background: rgba(201, 160, 61, 0.2);
+  color: var(--btu-deep);
+  padding: 0.3rem 1.2rem;
+  border-radius: 50px;
+  font-weight: 700;
+  font-size: 0.85rem;
+}
+
+.exams-page-wrapper .question-text {
+  font-size: 1.1rem;
+  font-weight: 500;
+  margin: 1rem 0;
+  line-height: 1.6;
+}
+
+.exams-page-wrapper .options-list {
+  list-style: none;
+  padding: 0;
+  margin: 0.5rem 0;
+}
+
+.exams-page-wrapper .options-list li {
+  padding: 0.4rem 0;
+  border-bottom: 1px solid #eee;
+}
+
+.exams-page-wrapper .correct-option {
+  color: var(--success-green);
+  font-weight: 600;
+}
+
+.exams-page-wrapper .question-type-selector {
+  display: flex;
+  gap: 1rem;
+  margin: 1rem 0;
+  flex-wrap: wrap;
+}
+
+.exams-page-wrapper .type-option {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  background: var(--btu-white);
+  border: 1px solid var(--border-soft);
+  border-radius: 40px;
+  padding: 0.3rem 1rem;
+  cursor: pointer;
+  transition: 0.2s;
+}
+
+.exams-page-wrapper .type-option.active {
+  border-color: var(--btu-gold);
+  background: rgba(201, 160, 61, 0.1);
+}
+
+.exams-page-wrapper .question-input {
+  width: 100%;
+  padding: 0.8rem;
+  border: 2px solid var(--border-soft);
+  border-radius: 20px;
+  font-size: 1rem;
+  margin-bottom: 0.5rem;
+  font-family: 'Cairo', sans-serif;
+}
+
+.exams-page-wrapper .essay-options,
+.exams-page-wrapper .mcq-options,
+.exams-page-wrapper .tf-options,
+.exams-page-wrapper .matching-options {
+  background: var(--btu-gray);
+  border-radius: 20px;
+  padding: 1.2rem;
+  margin: 1rem 0;
+}
+
+.exams-page-wrapper .option-row {
+  display: flex;
+  gap: 1rem;
+  flex-wrap: wrap;
+  align-items: center;
+  margin-bottom: 0.8rem;
+}
+
+.exams-page-wrapper .option-item {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+/* ===== دعم الصور في الأسئلة ===== */
+.exams-page-wrapper .question-image {
+  max-width: 100%;
+  max-height: 200px;
+  width: auto;
+  height: auto;
+  object-fit: contain;
+  display: block;
+  margin: 12px 0;
+  border-radius: 12px;
+  background-color: var(--btu-gray);
+  padding: 4px;
+  box-shadow: 0 1px 4px rgba(0,0,0,0.1);
+}
+
+.exams-page-wrapper .image-upload-section {
+  margin: 1rem 0;
+}
+
+.exams-page-wrapper .image-upload-area {
+  border: 2px dashed var(--btu-gold);
+  border-radius: 20px;
+  padding: 1rem;
+  text-align: center;
+  cursor: pointer;
+  background: var(--btu-gray);
+  transition: 0.2s;
+}
+
+.exams-page-wrapper .image-upload-area:hover {
+  background: rgba(201, 160, 61, 0.1);
+}
+
+.exams-page-wrapper .image-preview-container {
+  position: relative;
+  display: inline-block;
+}
+
+.exams-page-wrapper .image-preview {
+  max-height: 150px;
+  max-width: 100%;
+  border-radius: 12px;
+  border: 1px solid var(--border-soft);
+}
+
+.exams-page-wrapper .btn-delete {
+  background: var(--danger-red);
+  color: white;
+  border: none;
+  border-radius: 50%;
+  width: 28px;
+  height: 28px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  position: absolute;
+  top: -10px;
+  right: -10px;
+}
+
+.exams-page-wrapper .matching-row {
+  display: flex;
+  gap: 8px;
+  align-items: center;
+  margin-bottom: 8px;
+}
+
+.exams-page-wrapper .matching-row input {
+  flex: 1;
+}
+
+.bsu-results-page {
+  --res-deep: #0a2e5c;
+  --res-gold: #c9a03d;
+  --res-bg: #f5f9ff;
+  direction: rtl;
+  background: var(--res-bg);
+  min-height: 100vh;
+  font-family: 'Cairo', sans-serif;
+}
+
+.bsu-results-main {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 2rem 1.5rem;
+}
+
+.bsu-results-container {
+  background: white;
+  border-radius: 32px;
+  box-shadow: 0 20px 40px rgba(10, 46, 92, 0.08);
+  padding: 2rem;
+}
+
+.bsu-results-header {
+  margin-bottom: 2rem;
+  padding-bottom: 1rem;
+  border-bottom: 2px solid #e9edf2;
+}
+
+.bsu-results-header h1 {
+  font-size: 1.8rem;
+  color: var(--res-deep);
+  margin: 0.5rem 0;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.bsu-results-subtitle {
+  color: #64748b;
+  margin: 0;
+}
+
+.bsu-stats-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+  gap: 1rem;
+  margin-bottom: 2rem;
+}
+
+.bsu-stat-card {
+  background: linear-gradient(135deg, #f8fafd 0%, #eef3fb 100%);
+  border-radius: 20px;
+  padding: 1.5rem;
+  text-align: center;
+  border: 1px solid rgba(10, 46, 92, 0.06);
+}
+
+.bsu-stat-card svg {
+  font-size: 1.8rem;
+  color: var(--res-gold);
+  margin-bottom: 0.5rem;
+}
+
+.bsu-stat-value {
+  display: block;
+  font-size: 1.6rem;
+  font-weight: 800;
+  color: var(--res-deep);
+}
+
+.bsu-stat-label {
+  font-size: 0.85rem;
+  color: #64748b;
+}
+
+.bsu-results-table-wrap {
+  overflow-x: auto;
+}
+
+.bsu-results-table {
+  width: 100%;
+  border-collapse: collapse;
+}
+
+.bsu-results-table th {
+  background: var(--res-deep);
+  color: white;
+  padding: 1rem;
+  font-weight: 600;
+  text-align: right;
+}
+
+.bsu-results-table td {
+  padding: 1rem;
+  border-bottom: 1px solid #e9edf2;
+}
+
+.bsu-results-student {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.bsu-results-student img {
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  object-fit: cover;
+}
+
+.bsu-results-score {
+  font-weight: 700;
+  color: var(--res-deep);
+}
+
+.bsu-results-percentage {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.bsu-results-bar {
+  height: 8px;
+  background: var(--res-gold);
+  border-radius: 4px;
+  transition: width 0.5s ease;
+}
+
+.bsu-results-status {
+  padding: 0.3rem 0.8rem;
+  border-radius: 50px;
+  font-size: 0.8rem;
+  font-weight: 600;
+  display: inline-block;
+}
+
+.bsu-results-status.pass {
+  background: #dcfce7;
+  color: #166534;
+}
+
+.bsu-results-status.fail {
+  background: #fee2e2;
+  color: #991b1b;
+}
+
+.bsu-results-top {
+  background: rgba(201, 160, 61, 0.05);
+}
+
+.exams-page-wrapper .spin-icon,
+.bsu-results-page .spin-icon {
+  animation: spin 0.8s linear infinite;
+  font-size: 2rem;
+  color: var(--btu-gold);
+}
+
+@keyframes spin {
+  to { transform: rotate(360deg); }
+}
+
+.exams-page-wrapper .section-title {
+  font-size: 1.8rem;
+  font-weight: 800;
+  color: var(--btu-deep);
+  border-right: 6px solid var(--btu-gold);
+  padding-right: 1rem;
+  margin-bottom: 1.5rem;
+}
+
+.exams-page-wrapper .badge {
+  font-weight: 600;
+  padding: 0.4rem 1rem;
+  border-radius: 50px;
+}
+
+@media (max-width: 768px) {
+  .exams-page-wrapper .exams-tabs {
+    flex-direction: column;
+  }
+  .exams-page-wrapper .exam-form {
+    padding: 1rem;
+  }
+  .exams-page-wrapper .question-card {
+    padding: 1rem;
+  }
+  .exams-page-wrapper .question-type-selector {
+    flex-direction: column;
+    gap: 0.5rem;
+  }
+  .exams-page-wrapper .type-option {
+    width: 100%;
+  }
+  .exams-page-wrapper .option-row {
+    flex-direction: column;
+    align-items: stretch;
+  }
+  .bsu-results-container {
+    padding: 1rem;
+  }
+  .bsu-results-table th,
+  .bsu-results-table td {
+    padding: 0.75rem 0.5rem;
+    font-size: 0.85rem;
+  }
+  .bsu-stats-grid {
+    grid-template-columns: 1fr 1fr;
+  }
+}
+
+.swal-rtl {
+  direction: rtl;
+  font-family: 'Cairo', sans-serif;
+}

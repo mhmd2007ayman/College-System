@@ -1,0 +1,305 @@
+/* ============================================
+   HOME PAGE STYLES - معزولة بالكامل
+   ============================================ */
+
+.home-page {
+  --btu-deep: #0a2e5c;
+  --btu-blue: #1e4a7a;
+  --btu-sky: #3a7ca5;
+  --btu-gold: #c9a03d;
+  --btu-light-bg: #f5f9fe;
+  --btu-white: #ffffff;
+  --btu-gray: #f0f4fa;
+  --text-dark: #1e2f44;
+  --text-soft: #3e5670;
+  --border-soft: rgba(0,50,90,0.06);
+  --shadow-card: 0 20px 35px -10px rgba(0,45,80,0.1);
+  --accent-korea: #c93b3b;
+  direction: rtl;
+}
+
+/* Hero Section */
+.home-page .hero-btu {
+  min-height: 85vh;
+  background: linear-gradient(120deg, #e2ebf5, #d2e2f0);
+  display: flex;
+  align-items: center;
+  padding: 7rem 0 4rem 0;
+  position: relative;
+  isolation: isolate;
+  direction: rtl;
+}
+
+.home-page .hero-btu::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background-image: url("data:image/svg+xml,%3Csvg width='100' height='100' viewBox='0 0 100 100' xmlns='http://www.w3.org/2000/svg'%3E%3Cpath d='M20 30 L30 20 L40 30 L50 10 L60 30 L70 15 L80 30 L90 25' stroke='%231e4a7a' stroke-width='1' fill='none' opacity='0.08' /%3E%3C/svg%3E");
+  background-repeat: repeat;
+  opacity: 0.3;
+  z-index: 0;
+}
+
+.home-page .hero-content {
+  position: relative;
+  z-index: 2;
+}
+
+.home-page .hero-title {
+  font-size: 3.8rem;
+  font-weight: 800;
+  line-height: 1.1;
+  color: var(--btu-deep);
+}
+
+.home-page .hero-title .gold-accent {
+  color: var(--btu-gold);
+  display: inline-block;
+  border-bottom: 3px solid var(--btu-gold);
+}
+
+.home-page .hero-sub {
+  font-size: 1.3rem;
+  color: var(--text-soft);
+  margin: 1.8rem 0 2rem;
+  max-width: 85%;
+}
+
+.home-page .location-badge {
+  background: rgba(10,46,92,0.1);
+  border-radius: 50px;
+  padding: 0.4rem 1.2rem;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  color: var(--btu-deep);
+  font-weight: 600;
+  margin-bottom: 1.2rem;
+  border: 1px solid rgba(255,255,255,0.4);
+}
+
+/* Buttons */
+.home-page .btn-primary-btu {
+  background-color: var(--btu-deep);
+  border: none;
+  color: white;
+  padding: 0.9rem 3rem;
+  border-radius: 60px;
+  font-weight: 600;
+  font-size: 1.2rem;
+  box-shadow: 0 15px 20px -10px var(--btu-deep);
+  transition: 0.25s;
+  text-decoration: none;
+  display: inline-block;
+}
+
+.home-page .btn-primary-btu:hover {
+  background-color: var(--btu-gold);
+  transform: translateY(-4px);
+  box-shadow: 0 20px 25px -10px var(--btu-gold);
+  color: white;
+}
+
+.home-page .btn-outline-btu {
+  background: transparent;
+  border: 2px solid var(--btu-deep);
+  color: var(--btu-deep);
+  padding: 0.85rem 2.5rem;
+  border-radius: 60px;
+  font-weight: 600;
+  margin-right: 1rem;
+  text-decoration: none;
+  display: inline-block;
+}
+
+.home-page .btn-outline-btu:hover {
+  background: var(--btu-deep);
+  color: white;
+}
+
+/* Korea Badge */
+.home-page .korea-badge {
+  background: white;
+  border-radius: 60px;
+  padding: 0.5rem 1.8rem;
+  box-shadow: 0 5px 12px rgba(0,0,0,0.02);
+  border: 1px solid rgba(0,0,0,0.03);
+  font-weight: 600;
+  color: var(--accent-korea);
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+/* Section Titles */
+.home-page .section-title {
+  font-size: 2.8rem;
+  font-weight: 750;
+  color: var(--btu-deep);
+  margin-bottom: 0.8rem;
+  direction: rtl;
+}
+
+.home-page .section-sub {
+  color: var(--text-soft);
+  font-size: 1.2rem;
+  max-width: 750px;
+  margin: 0 auto 3.5rem auto;
+  direction: rtl;
+}
+
+/* Program Cards */
+.home-page .program-card {
+  background: var(--btu-white);
+  border-radius: 40px 40px 40px 0;
+  padding: 2.3rem 1.8rem;
+  box-shadow: var(--shadow-card);
+  border: 1px solid rgba(255,255,255,0.7);
+  transition: all 0.25s ease;
+  height: 100%;
+  direction: rtl;
+}
+
+.home-page .program-card:hover {
+  transform: translateY(-10px);
+  box-shadow: 0 35px 40px -18px rgba(20,70,120,0.3);
+}
+
+.home-page .program-icon {
+  width: 70px;
+  height: 70px;
+  background: rgba(58,124,165,0.08);
+  border-radius: 25px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin-bottom: 1.8rem;
+  color: var(--btu-sky);
+  font-size: 2rem;
+}
+
+.home-page .program-icon svg {
+  width: 38px;
+  height: 38px;
+}
+
+.home-page .program-name {
+  font-size: 1.8rem;
+  font-weight: 700;
+  margin-bottom: 1rem;
+  color: var(--btu-deep);
+}
+
+.home-page .program-desc {
+  color: var(--text-soft);
+  font-weight: 400;
+  font-size: 0.98rem;
+  margin-bottom: 1.2rem;
+}
+
+.home-page .program-tag {
+  display: inline-block;
+  background: rgba(10,46,92,0.03);
+  border-radius: 30px;
+  padding: 0.25rem 1rem;
+  font-size: 0.9rem;
+  border: 1px solid var(--border-soft);
+}
+
+/* Concept Strip */
+.home-page .concept-strip {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 2rem;
+  align-items: center;
+  direction: rtl;
+}
+
+.home-page .concept-item {
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+  color: var(--text-soft);
+}
+
+.home-page .concept-item svg {
+  width: 1.3rem;
+  height: 1.3rem;
+}
+
+/* Facilities */
+.home-page .facility-item {
+  padding: 1.5rem;
+  background: white;
+  border-radius: 20px;
+  box-shadow: var(--shadow-card);
+  text-align: center;
+  direction: rtl;
+  font-size: 1.1rem;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.8rem;
+}
+
+.home-page .facility-item svg {
+  font-size: 1.8rem;
+  color: var(--btu-sky);
+}
+
+/* Footer */
+.home-page .footer-btu {
+  background: var(--btu-deep);
+  color: #cdddee;
+  padding: 3rem 0 2rem;
+  border-top: 1px solid #1f4970;
+  direction: rtl;
+}
+
+.home-page .footer-btu a {
+  color: #b0c8e0;
+  text-decoration: none;
+}
+
+.home-page .footer-btu a:hover {
+  color: white;
+}
+
+/* Admission Section (الجزء الموجود في Admission.jsx) */
+.home-page .admission-box {
+  background: #e2ecf5;
+  border-radius: 70px 20px 70px 20px;
+  padding: 2rem;
+}
+
+.home-page .admission-box h4 {
+  margin: 0;
+}
+
+/* Responsive */
+@media (max-width: 768px) {
+  .home-page .hero-title {
+    font-size: 2.5rem;
+  }
+  
+  .home-page .hero-sub {
+    max-width: 100%;
+    font-size: 1.1rem;
+  }
+  
+  .home-page .section-title {
+    font-size: 2rem;
+  }
+}
+
+@media (max-width: 576px) {
+  .home-page .hero-title {
+    font-size: 2rem;
+  }
+  
+  .home-page .btn-primary-btu, 
+  .home-page .btn-outline-btu {
+    padding: 0.7rem 1.5rem;
+    font-size: 1rem;
+  }
+}

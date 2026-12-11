@@ -1,0 +1,626 @@
+/* ============================================
+   CLASSROOM STYLES - معزولة تحت .classes-page-wrapper
+   ============================================ */
+/* ========== متغيرات الألوان ========== */
+@import url('https://fonts.googleapis.com/css2?family=Cairo:wght@400;500;600;700;800&display=swap');
+
+.classes-page-wrapper {
+  --btu-deep: #0a2e5c;
+  --btu-blue: #1e4a7a;
+  --btu-sky: #3a7ca5;
+  --btu-gold: #c9a03d;
+  --btu-light-bg: #f5f9fe;
+  --btu-white: #ffffff;
+  --btu-gray: #f0f4fa;
+  --text-dark: #1e2f44;
+  --text-soft: #3e5670;
+  --border-soft: #e0e8f0;
+  --shadow-card: 0 15px 30px -8px rgba(10, 46, 92, 0.08);
+  --shadow-hover: 0 20px 35px -12px rgba(10, 46, 92, 0.15);
+  direction: rtl;
+  font-family: 'Cairo', sans-serif;
+  background: var(--btu-light-bg);
+  min-height: 100vh;
+}
+
+/* ========== الحاوية الرئيسية ========== */
+.classes-page-wrapper .container {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 0 15px;
+}
+
+/* ========== الهيدر ========== */
+.classes-page-wrapper .classes-header {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: center;
+  gap: 1.5rem;
+  margin-bottom: 2rem;
+  padding-top: 2rem;
+}
+
+.classes-page-wrapper .classes-header-content {
+  flex: 1;
+}
+
+.classes-page-wrapper .classes-title {
+  font-size: 2rem;
+  font-weight: 800;
+  color: var(--btu-deep);
+  margin: 0 0 0.25rem;
+}
+
+.classes-page-wrapper .classes-subtitle {
+  font-size: 1rem;
+  color: var(--text-soft);
+  margin: 0;
+}
+
+/* ========== الأزرار وشريط البحث ========== */
+.classes-page-wrapper .classes-actions {
+  display: flex;
+  gap: 1rem;
+  align-items: center;
+  flex-wrap: wrap;
+}
+
+.classes-page-wrapper .search-wrapper {
+  min-width: 250px;
+}
+
+.classes-page-wrapper .search-box {
+  background: white;
+  border-radius: 60px;
+  padding: 0.6rem 1.2rem;
+  border: 2px solid var(--border-soft);
+  width: 100%;
+  transition: 0.2s;
+  font-size: 0.9rem;
+  font-family: inherit;
+}
+
+.classes-page-wrapper .search-box:focus {
+  outline: none;
+  border-color: var(--btu-gold);
+  box-shadow: 0 0 0 3px rgba(201, 160, 61, 0.2);
+}
+
+.classes-page-wrapper .btn-gold {
+  background-color: var(--btu-gold);
+  color: var(--btu-deep);
+  border: none;
+  padding: 0.6rem 1.4rem;
+  border-radius: 40px;
+  font-weight: 700;
+  font-size: 0.9rem;
+  transition: all 0.2s;
+  cursor: pointer;
+  text-decoration: none;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+.classes-page-wrapper .btn-gold:hover {
+  background-color: #b88a2e;
+  transform: translateY(-2px);
+  box-shadow: 0 6px 12px rgba(201, 160, 61, 0.2);
+}
+
+.classes-page-wrapper .btn-outline-gold {
+  background: transparent;
+  border: 2px solid var(--btu-gold);
+  color: var(--btu-deep);
+  padding: 0.5rem 1.2rem;
+  border-radius: 40px;
+  font-weight: 600;
+  font-size: 0.9rem;
+  transition: 0.2s;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+.classes-page-wrapper .btn-outline-gold:hover {
+  background-color: var(--btu-gold);
+  color: var(--btu-deep);
+  transform: translateY(-2px);
+}
+
+/* ========== معلومات البحث ========== */
+.classes-page-wrapper .classes-search-info {
+  background: white;
+  border-radius: 20px;
+  padding: 0.8rem 1.2rem;
+  margin-bottom: 1.5rem;
+  display: flex;
+  align-items: center;
+  gap: 0.8rem;
+  flex-wrap: wrap;
+  font-size: 0.9rem;
+  color: var(--text-soft);
+  border-right: 4px solid var(--btu-gold);
+}
+
+.classes-page-wrapper .clear-search {
+  background: none;
+  border: none;
+  color: #dc3545;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  font-size: 0.85rem;
+  font-weight: 600;
+  margin-right: auto;
+  transition: 0.2s;
+}
+
+.classes-page-wrapper .clear-search:hover {
+  color: #b91c1c;
+}
+
+/* ========== البطاقات ========== */
+.classes-page-wrapper .class-card {
+  background: white;
+  border-radius: 24px;
+  overflow: hidden;
+  box-shadow: var(--shadow-card);
+  border: 1px solid rgba(0,0,0,0.05);
+  transition: all 0.25s ease-in-out;
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+}
+
+.classes-page-wrapper .class-card:hover {
+  transform: translateY(-6px);
+  box-shadow: var(--shadow-hover);
+}
+
+.classes-page-wrapper .class-image {
+  width: 100%;
+  height: 140px;
+  object-fit: cover;
+  border-bottom: 3px solid var(--btu-gold);
+}
+
+.classes-page-wrapper .class-content {
+  padding: 1.2rem;
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+}
+
+/* ========== رأس البطاقة ========== */
+.classes-page-wrapper .class-header {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  margin-bottom: 0.75rem;
+}
+
+.classes-page-wrapper .class-icon {
+  width: 48px;
+  height: 48px;
+  background: rgba(201, 160, 61, 0.12);
+  border-radius: 18px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: var(--btu-gold);
+  font-size: 1.7rem;
+  flex-shrink: 0;
+}
+
+.classes-page-wrapper .class-title {
+  font-size: 1.2rem;
+  font-weight: 700;
+  color: var(--btu-deep);
+  margin-bottom: 0.2rem;
+  line-height: 1.3;
+}
+
+.classes-page-wrapper .class-teacher {
+  color: var(--text-soft);
+  font-size: 0.8rem;
+  display: flex;
+  align-items: center;
+  gap: 0.2rem;
+}
+
+/* ========== علامات (تاجات) ========== */
+.classes-page-wrapper .class-tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  margin: 0.5rem 0;
+}
+
+.classes-page-wrapper .class-code {
+  background: rgba(201, 160, 61, 0.1);
+  color: var(--btu-deep);
+  padding: 0.2rem 0.9rem;
+  border-radius: 50px;
+  font-size: 0.7rem;
+  font-weight: 700;
+  border: 1px solid var(--btu-gold);
+  white-space: nowrap;
+}
+
+.classes-page-wrapper .class-code-solo {
+  align-self: flex-start;
+  margin: 0.25rem 0;
+}
+
+/* ========== الوصف والإحصائيات ========== */
+.classes-page-wrapper .small {
+  font-size: 0.85rem;
+  color: #5a6e85;
+  margin: 0.5rem 0;
+  line-height: 1.5;
+}
+
+.classes-page-wrapper .text-secondary {
+  color: var(--text-soft);
+}
+
+.classes-page-wrapper .flex-grow-1 {
+  flex-grow: 1;
+}
+
+.classes-page-wrapper .class-stats {
+  display: flex;
+  justify-content: space-between;
+  margin-top: 0.75rem;
+  padding-top: 0.75rem;
+  border-top: 1px solid var(--border-soft);
+  color: var(--text-soft);
+  font-size: 0.8rem;
+}
+
+.classes-page-wrapper .class-stats span {
+  display: flex;
+  align-items: center;
+  gap: 0.4rem;
+}
+
+/* ========== زر الدخول ========== */
+.classes-page-wrapper .btn-class {
+  background: var(--btu-deep);
+  color: white;
+  border: none;
+  border-radius: 40px;
+  padding: 0.5rem 1.2rem;
+  font-weight: 700;
+  font-size: 0.85rem;
+  text-decoration: none;
+  display: inline-block;
+  text-align: center;
+  margin-top: 1rem;
+  transition: all 0.2s;
+  width: 100%;
+}
+
+.classes-page-wrapper .btn-class:hover {
+  background: var(--btu-gold);
+  color: var(--btu-deep);
+  transform: translateY(-2px);
+}
+
+/* ========== أزرار التعديل والحذف (اختيارية) ========== */
+.classes-page-wrapper .class-actions {
+  display: flex;
+  justify-content: flex-end;
+  gap: 10px;
+  margin-top: 0.75rem;
+  padding-top: 0.5rem;
+  border-top: 1px solid var(--border-soft);
+}
+
+.classes-page-wrapper .btn-icon {
+  background: none;
+  border: none;
+  width: 36px;
+  height: 36px;
+  border-radius: 50%;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 1rem;
+  cursor: pointer;
+  transition: all 0.2s;
+  text-decoration: none;
+}
+
+.classes-page-wrapper .btn-edit {
+  color: #0a5e2c;
+  background: rgba(10, 94, 44, 0.08);
+}
+
+.classes-page-wrapper .btn-edit:hover {
+  background: #0a5e2c;
+  color: white;
+  transform: translateY(-2px);
+}
+
+.classes-page-wrapper .btn-delete {
+  color: #dc3545;
+  background: rgba(220, 53, 69, 0.08);
+}
+
+.classes-page-wrapper .btn-delete:hover {
+  background: #dc3545;
+  color: white;
+  transform: translateY(-2px);
+}
+
+/* ========== حالات التحميل والفارغة ========== */
+.classes-page-wrapper .classes-loading-state {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 4rem 2rem;
+  gap: 1rem;
+  text-align: center;
+}
+
+.classes-page-wrapper .classes-empty-state {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 4rem 2rem;
+  text-align: center;
+  background: white;
+  border-radius: 40px;
+  margin-top: 2rem;
+}
+
+.classes-page-wrapper .empty-icon {
+  font-size: 5rem;
+  margin-bottom: 1rem;
+  opacity: 0.5;
+}
+
+.classes-page-wrapper .classes-empty-state h3 {
+  color: var(--btu-deep);
+  margin-bottom: 0.5rem;
+}
+
+.classes-page-wrapper .classes-empty-state p {
+  color: var(--text-soft);
+  margin-bottom: 1.5rem;
+}
+
+.classes-page-wrapper .empty-actions {
+  display: flex;
+  gap: 1rem;
+  flex-wrap: wrap;
+  justify-content: center;
+}
+
+/* ========== مودال الانضمام (تحسين) ========== */
+.classes-page-wrapper .modal-overlay {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background: rgba(0, 0, 0, 0.6);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 1050;
+  backdrop-filter: blur(4px);
+}
+
+.classes-page-wrapper .modal-content {
+  background: white;
+  border-radius: 28px;
+  width: 90%;
+  max-width: 450px;
+  box-shadow: 0 30px 50px rgba(0,0,0,0.2);
+  animation: fadeInUp 0.25s ease;
+}
+
+@keyframes fadeInUp {
+  from {
+    opacity: 0;
+    transform: translateY(30px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.classes-page-wrapper .modal-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 1rem 1.5rem;
+  border-bottom: 1px solid var(--border-soft);
+}
+
+.classes-page-wrapper .modal-header h4 {
+  margin: 0;
+  font-weight: 700;
+  color: var(--btu-deep);
+}
+
+.classes-page-wrapper .modal-close {
+  background: none;
+  border: none;
+  font-size: 28px;
+  cursor: pointer;
+  color: #aaa;
+  transition: 0.2s;
+  line-height: 1;
+}
+
+.classes-page-wrapper .modal-close:hover {
+  color: #333;
+}
+
+.classes-page-wrapper .modal-body {
+  padding: 1.5rem;
+}
+
+.classes-page-wrapper .modal-body label {
+  display: block;
+  margin-bottom: 0.5rem;
+  font-weight: 600;
+  color: var(--text-dark);
+}
+
+.classes-page-wrapper .form-control {
+  width: 100%;
+  padding: 0.7rem 1rem;
+  border: 1px solid var(--border-soft);
+  border-radius: 16px;
+  font-size: 0.9rem;
+  font-family: inherit;
+  transition: 0.2s;
+}
+
+.classes-page-wrapper .form-control:focus {
+  outline: none;
+  border-color: var(--btu-gold);
+  box-shadow: 0 0 0 3px rgba(201, 160, 61, 0.1);
+}
+
+.classes-page-wrapper .modal-footer {
+  padding: 1rem 1.5rem;
+  border-top: 1px solid var(--border-soft);
+  display: flex;
+  justify-content: flex-end;
+  gap: 0.8rem;
+}
+
+/* ========== أنماط إضافية (لمساعدة الصفحات الأخرى المرتبطة بنفس CSS) ========== */
+.classes-page-wrapper .delete-action,
+.classes-page-wrapper .edit-action {
+  display: inline-block;
+  border: none;
+  border-radius: 40px;
+  padding: 0.4rem 1rem;
+  font-weight: 600;
+  font-size: 0.85rem;
+  text-decoration: none;
+  text-align: center;
+  margin-top: 0.8rem;
+  cursor: pointer;
+  transition: 0.2s;
+}
+.classes-page-wrapper .delete-action {
+  background-color: #cc2435b4;
+  color: white;
+}
+.classes-page-wrapper .delete-action:hover {
+  background-color: #b91c1c;
+  transform: translateY(-2px);
+}
+.classes-page-wrapper .edit-action {
+  background-color: #16812dde;
+  color: white;
+}
+.classes-page-wrapper .edit-action:hover {
+  background-color: #0f6824;
+  transform: translateY(-2px);
+}
+
+/* ========== تحسينات SweetAlert (لا تؤثر على صفحات أخرى) ========== */
+.swal-delete-modal {
+  border-radius: 24px !important;
+  padding: 1.5rem !important;
+  font-family: 'Cairo', sans-serif !important;
+}
+.swal-title-custom {
+  font-size: 1.5rem;
+  font-weight: 700;
+  color: #dc2626;
+}
+.swal-classroom-name {
+  font-size: 1.2rem;
+  font-weight: 700;
+  color: #0a2e5c;
+  background: #f0f4fa;
+  padding: 0.5rem 1rem;
+  border-radius: 12px;
+  display: inline-block;
+}
+.swal-warning-box {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  background: #fef2f2;
+  color: #991b1b;
+  padding: 0.7rem 1rem;
+  border-radius: 12px;
+  margin-top: 1rem;
+  font-weight: 600;
+}
+.spin-icon {
+  animation: spin 0.8s linear infinite;
+}
+@keyframes spin {
+  to { transform: rotate(360deg); }
+}
+.text-gold {
+  color: var(--btu-gold);
+}
+.badge.bg-gold {
+  background: var(--btu-gold);
+  color: var(--btu-deep);
+  border-radius: 50px;
+  padding: 0.2rem 1rem;
+}
+
+/* ========== استجابة الشاشات ========== */
+@media (max-width: 768px) {
+  .classes-page-wrapper .classes-header {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+  .classes-page-wrapper .classes-actions {
+    width: 100%;
+    flex-direction: column;
+  }
+  .classes-page-wrapper .search-wrapper {
+    width: 100%;
+  }
+  .classes-page-wrapper .class-image {
+    height: 100px;
+  }
+  .classes-page-wrapper .class-title {
+    font-size: 1rem;
+  }
+  .classes-page-wrapper .classes-title {
+    font-size: 1.6rem;
+  }
+  .classes-page-wrapper .empty-actions {
+    flex-direction: column;
+  }
+}
+
+@media (max-width: 480px) {
+  .classes-page-wrapper .classes-title {
+    font-size: 1.4rem;
+  }
+  .classes-page-wrapper .btn-gold,
+  .classes-page-wrapper .btn-outline-gold {
+    width: 100%;
+    justify-content: center;
+  }
+  .classes-page-wrapper .class-icon {
+    width: 40px;
+    height: 40px;
+    font-size: 1.3rem;
+  }
+}

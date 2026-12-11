@@ -1,0 +1,51 @@
+/* صفحة المكتبة: accordion بالـ details/summary الأصلي، من غير JavaScript للفتح والقفل */
+.library-page { direction: rtl; }
+
+.library-page .accordion { display: flex; flex-direction: column; gap: 0.6rem; }
+
+.library-page .accordion-item {
+  border: 1px solid #dbe5f1;
+  border-radius: 12px;
+  background: #fff;
+  overflow: hidden;
+}
+
+.library-page .accordion-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  padding: 0.85rem 1.1rem;
+  cursor: pointer;
+  list-style: none;
+  font-weight: 700;
+  color: var(--btu-deep, #0a2e5c);
+  background: var(--btu-light-bg, #f5f9fe);
+  margin: 0;
+}
+.library-page .accordion-header::-webkit-details-marker { display: none; }
+.library-page .accordion-header:hover { background: #eaf2fb; }
+
+.library-page .accordion-icon {
+  width: 1rem;
+  height: 1rem;
+  flex-shrink: 0;
+  transition: transform 0.2s ease;
+}
+.library-page .accordion-item[open] > .accordion-header .accordion-icon { transform: rotate(180deg); }
+
+.library-page .accordion-body { padding: 1rem 1.1rem; }
+.library-page .accordion .accordion { margin-top: 0.75rem; }
+.library-page .accordion .accordion .accordion-item { border-color: #e6edf6; }
+.library-page .accordion .accordion .accordion-header { background: #fbfdff; font-weight: 600; }
+
+.library-page .lib-meta { font-weight: 400; font-size: 0.8rem; color: #64748b; margin-inline-start: 0.5rem; }
+.library-page .lib-file-row {
+  display: flex; align-items: center; justify-content: space-between; gap: 0.75rem;
+  padding: 0.5rem 0.75rem; border: 1px solid #e6edf6; border-radius: 8px; margin-bottom: 0.4rem;
+}
+.library-page .lib-file-row .name { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.library-page .lib-inline-form { display: flex; flex-wrap: wrap; gap: 0.5rem; margin-top: 0.75rem; }
+.library-page .lib-inline-form input[type='text'] { flex: 1 1 180px; }
+.library-page .lib-progress { height: 6px; border-radius: 4px; background: #e6edf6; overflow: hidden; margin-top: 0.5rem; }
+.library-page .lib-progress > div { height: 100%; background: var(--btu-gold, #c9a03d); transition: width 0.15s; }

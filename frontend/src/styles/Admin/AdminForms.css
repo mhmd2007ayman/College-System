@@ -1,0 +1,190 @@
+@import url('https://fonts.googleapis.com/css2?family=Cairo:wght@400;500;600;700;800&display=swap');
+
+.bsu-admin-form-wrapper {
+  --form-deep: #0A2E5C;
+  --form-gold: #C9A03D;
+  --form-bg: #f4f6f9;
+  --form-white: #ffffff;
+  --form-border: #e2e8f0;
+  --form-text: #1e2f44;
+  --form-muted: #6b7c93;
+
+  min-height: 100vh;
+  background: var(--form-bg);
+  direction: rtl;
+  font-family: 'Cairo', sans-serif;
+  padding: 2rem;
+}
+
+.bsu-admin-form__container {
+  max-width: 700px;
+  margin: 0 auto;
+}
+
+.bsu-admin-form__card {
+  background: var(--form-white);
+  border-radius: 24px;
+  overflow: hidden;
+  box-shadow: 0 10px 30px rgba(0,0,0,0.06);
+  border: 1px solid var(--form-border);
+}
+
+.bsu-admin-form__header {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  padding: 1.5rem;
+  border-bottom: 1px solid var(--form-border);
+}
+
+.bsu-admin-form__back {
+  width: 40px;
+  height: 40px;
+  border-radius: 12px;
+  border: 1px solid var(--form-border);
+  background: var(--form-bg);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  color: var(--form-deep);
+  transition: 0.2s;
+}
+
+.bsu-admin-form__back:hover {
+  background: var(--form-deep);
+  color: white;
+}
+
+.bsu-admin-form__header h2 {
+  margin: 0;
+  color: var(--form-deep);
+  font-size: 1.3rem;
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+.bsu-admin-form__body {
+  padding: 1.5rem;
+}
+
+.bsu-admin-form__group {
+  margin-bottom: 1.2rem;
+}
+
+.bsu-admin-form__group label {
+  display: block;
+  font-weight: 600;
+  font-size: 0.9rem;
+  color: var(--form-text);
+  margin-bottom: 0.4rem;
+}
+
+.bsu-admin-form__required {
+  color: #ef4444;
+  margin-right: 2px;
+}
+
+.bsu-admin-form__group input,
+.bsu-admin-form__group select,
+.bsu-admin-form__group textarea {
+  width: 100%;
+  padding: 0.65rem 0.9rem;
+  border: 1.5px solid var(--form-border);
+  border-radius: 12px;
+  font-family: inherit;
+  font-size: 0.95rem;
+  color: var(--form-text);
+  outline: none;
+  transition: 0.2s;
+  background: white;
+}
+
+.bsu-admin-form__group input:focus,
+.bsu-admin-form__group select:focus,
+.bsu-admin-form__group textarea:focus {
+  border-color: var(--form-gold);
+  box-shadow: 0 0 0 3px rgba(201, 160, 61, 0.12);
+}
+
+.bsu-admin-form__hint {
+  display: block;
+  color: #ef4444;
+  font-size: 0.8rem;
+  margin-top: 0.3rem;
+}
+
+.bsu-admin-form__actions {
+  display: flex;
+  gap: 0.8rem;
+  margin-top: 1.5rem;
+  padding-top: 1rem;
+  border-top: 1px solid var(--form-border);
+}
+
+.bsu-admin-form__btn-save,
+.bsu-admin-form__btn-cancel {
+  flex: 1;
+  padding: 0.7rem;
+  border-radius: 30px;
+  font-family: inherit;
+  font-size: 0.95rem;
+  font-weight: 700;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  transition: 0.2s;
+  border: none;
+}
+
+.bsu-admin-form__btn-save {
+  background: var(--form-gold);
+  color: var(--form-deep);
+}
+
+.bsu-admin-form__btn-save:hover:not(:disabled) {
+  background: #b88a2e;
+  transform: translateY(-2px);
+}
+
+.bsu-admin-form__btn-cancel {
+  background: #f1f5f9;
+  color: #475569;
+  border: 1px solid var(--form-border);
+}
+
+.bsu-admin-form__btn-cancel:hover:not(:disabled) {
+  background: #e2e8f0;
+}
+
+.bsu-admin-form__btn-save:disabled,
+.bsu-admin-form__btn-cancel:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+  transform: none;
+}
+
+.bsu-admin-form__loading {
+  text-align: center;
+  padding: 5rem;
+  color: var(--form-muted);
+}
+
+.bsu-admin-form__loading .spin-icon {
+  animation: spin 0.8s linear infinite;
+  font-size: 2.5rem;
+  color: var(--form-gold);
+  margin-bottom: 1rem;
+}
+
+@keyframes spin {
+  to { transform: rotate(360deg); }
+}
+
+@media (max-width: 768px) {
+  .bsu-admin-form-wrapper { padding: 1rem; }
+  .bsu-admin-form__actions { flex-direction: column; }
+}

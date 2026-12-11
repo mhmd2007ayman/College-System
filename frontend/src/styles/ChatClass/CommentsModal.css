@@ -1,0 +1,361 @@
+/* src/styles/CommentsModal.css */
+
+/* ============================================
+   COMMENTS MODAL - PROFESSIONAL STYLES
+   الألوان: الأزرق الداكن (#0a2e5c) والذهبي (#c9a03d)
+   ============================================ */
+
+/* الخلفية الخارجية للمودال */
+/* src/styles/CommentsModal.css */
+
+/* ============================================
+   COMMENTS MODAL - احترافي بالأزرق الداكن والذهبي
+   لا تعارض مع أنماط الصفحة الأخرى
+   ============================================ */
+/* ============================================
+   COMMENTS MODAL - معزول تحت .chat-page-wrapper
+   ============================================ */
+
+.chat-page-wrapper .comments-modal-overlay {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background: rgba(10, 46, 92, 0.88);
+  backdrop-filter: blur(10px);
+  z-index: 9999;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 1rem;
+  animation: commentsFadeIn 0.2s ease-out;
+}
+
+@keyframes commentsFadeIn {
+  from {
+    opacity: 0;
+    backdrop-filter: blur(0);
+  }
+  to {
+    opacity: 1;
+    backdrop-filter: blur(10px);
+  }
+}
+
+.chat-page-wrapper .comments-modal-container {
+  background: #ffffff;
+  border-radius: 36px;
+  width: 100%;
+  max-width: 620px;
+  max-height: 85vh;
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  box-shadow: 0 30px 60px -15px rgba(10, 46, 92, 0.4);
+  animation: commentsScaleIn 0.25s cubic-bezier(0.2, 0.9, 0.4, 1.1);
+}
+
+@keyframes commentsScaleIn {
+  from {
+    opacity: 0;
+    transform: scale(0.96) translateY(-10px);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1) translateY(0);
+  }
+}
+
+.chat-page-wrapper .comments-modal-header {
+  background: linear-gradient(135deg, #0a2e5c, #1e4a7a);
+  padding: 1.2rem 1.5rem;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  border-bottom: 3px solid #c9a03d;
+  flex-shrink: 0;
+}
+
+.chat-page-wrapper .comments-modal-title {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  font-size: 1.35rem;
+  font-weight: 700;
+  color: white;
+}
+
+.chat-page-wrapper .comments-modal-icon {
+  font-size: 1.6rem;
+  filter: drop-shadow(0 2px 2px rgba(0,0,0,0.1));
+}
+
+.chat-page-wrapper .comments-count-badge {
+  background: rgba(201, 160, 61, 0.25);
+  padding: 0.2rem 0.7rem;
+  border-radius: 40px;
+  font-size: 0.8rem;
+  font-weight: 600;
+  color: #c9a03d;
+  margin-right: 0.25rem;
+}
+
+.chat-page-wrapper .comments-modal-close {
+  background: none;
+  border: none;
+  color: white;
+  font-size: 1.3rem;
+  cursor: pointer;
+  transition: all 0.2s;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 0.4rem;
+  border-radius: 50%;
+  width: 36px;
+  height: 36px;
+}
+
+.chat-page-wrapper .comments-modal-close:hover {
+  background: rgba(255, 255, 255, 0.15);
+  transform: scale(1.05);
+  color: #c9a03d;
+}
+
+.chat-page-wrapper .comments-modal-body {
+  flex: 1;
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  background: #f8fafd;
+  padding: 1rem 1rem 0.5rem 1rem;
+}
+
+.chat-page-wrapper .comments-list {
+  flex: 1;
+  overflow-y: auto;
+  padding: 0.25rem;
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+  max-height: 450px;
+}
+
+.chat-page-wrapper .comments-list::-webkit-scrollbar {
+  width: 5px;
+}
+.chat-page-wrapper .comments-list::-webkit-scrollbar-track {
+  background: #e2e8f0;
+  border-radius: 10px;
+}
+.chat-page-wrapper .comments-list::-webkit-scrollbar-thumb {
+  background: #c9a03d;
+  border-radius: 10px;
+}
+
+/* بطاقة التعليق */
+.chat-page-wrapper .comment-item {
+  display: flex;
+  gap: 1rem;
+  background: white;
+  border-radius: 24px;
+  padding: 1rem;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.03);
+  transition: all 0.25s ease;
+  border-right: 3px solid #c9a03d;
+}
+
+.chat-page-wrapper .comment-item:hover {
+  transform: translateX(4px);
+  box-shadow: 0 8px 20px rgba(10, 46, 92, 0.08);
+}
+
+.chat-page-wrapper .comment-avatar {
+  flex-shrink: 0;
+  width: 48px;
+  height: 48px;
+  border-radius: 20px;
+  background: #c9a03d;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+  font-weight: 800;
+  font-size: 1.4rem;
+  color: #0a2e5c;
+  box-shadow: 0 2px 6px rgba(0,0,0,0.08);
+  text-transform: uppercase;
+}
+
+.chat-page-wrapper .comment-avatar img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.chat-page-wrapper .comment-avatar span {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 100%;
+  height: 100%;
+}
+
+.chat-page-wrapper .comment-content {
+  flex: 1;
+  min-width: 0;
+}
+
+.chat-page-wrapper .comment-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  margin-bottom: 0.4rem;
+}
+
+.chat-page-wrapper .comment-author {
+  font-weight: 800;
+  color: #0a2e5c;
+  font-size: 0.95rem;
+  letter-spacing: -0.2px;
+}
+
+.chat-page-wrapper .comment-time {
+  font-size: 0.7rem;
+  color: #6c7f96;
+  background: #f0f4fa;
+  padding: 0.2rem 0.7rem;
+  border-radius: 30px;
+  font-weight: 500;
+}
+
+.chat-page-wrapper .comment-text {
+  color: #2c3e50;
+  font-size: 0.9rem;
+  line-height: 1.55;
+  word-break: break-word;
+  white-space: pre-wrap;
+  margin: 0;
+  font-weight: 400;
+}
+
+/* منطقة إضافة تعليق */
+.chat-page-wrapper .comment-input-area {
+  margin-top: 0.75rem;
+  padding: 1rem;
+  background: white;
+  border-radius: 28px;
+  border-top: 1px solid #eef2f6;
+  box-shadow: 0 -2px 6px rgba(0,0,0,0.02);
+}
+
+.chat-page-wrapper .comment-input-field {
+  width: 100%;
+  border: 2px solid #e2e8f0;
+  border-radius: 24px;
+  padding: 0.8rem 1rem;
+  font-family: 'Cairo', 'Segoe UI', sans-serif;
+  font-size: 0.9rem;
+  resize: vertical;
+  transition: all 0.2s;
+  background: #fff;
+}
+
+.chat-page-wrapper .comment-input-field:focus {
+  outline: none;
+  border-color: #c9a03d;
+  box-shadow: 0 0 0 3px rgba(201, 160, 61, 0.15);
+}
+
+.chat-page-wrapper .comment-submit-btn {
+  margin-top: 0.8rem;
+  background: #0a2e5c;
+  color: white;
+  border: none;
+  border-radius: 40px;
+  padding: 0.5rem 1.5rem;
+  font-weight: 600;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.6rem;
+  cursor: pointer;
+  transition: all 0.2s;
+  font-size: 0.9rem;
+  font-family: inherit;
+}
+
+.chat-page-wrapper .comment-submit-btn:hover:not(:disabled) {
+  background: #c9a03d;
+  color: #0a2e5c;
+  transform: translateY(-2px);
+  box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+}
+
+.chat-page-wrapper .comment-submit-btn:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+  transform: none;
+}
+
+.chat-page-wrapper .comments-loading,
+.chat-page-wrapper .comments-empty,
+.chat-page-wrapper .comments-error {
+  text-align: center;
+  padding: 2rem;
+  background: white;
+  border-radius: 28px;
+  color: #5a6e85;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 0.75rem;
+  font-size: 0.9rem;
+}
+
+.chat-page-wrapper .empty-icon {
+  font-size: 3rem;
+  margin-bottom: 0.25rem;
+  opacity: 0.7;
+}
+
+.chat-page-wrapper .spinner {
+  animation: spin 1s linear infinite;
+}
+
+@keyframes spin {
+  0% { transform: rotate(0deg); }
+  100% { transform: rotate(360deg); }
+}
+
+@media (max-width: 640px) {
+  .chat-page-wrapper .comments-modal-container {
+    max-width: 95%;
+    max-height: 90vh;
+    border-radius: 28px;
+  }
+  .chat-page-wrapper .comment-item {
+    padding: 0.8rem;
+    gap: 0.8rem;
+  }
+  .chat-page-wrapper .comment-avatar {
+    width: 42px;
+    height: 42px;
+    font-size: 1.2rem;
+  }
+  .chat-page-wrapper .comment-header {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 0.25rem;
+  }
+  .chat-page-wrapper .comment-submit-btn {
+    width: 100%;
+    justify-content: center;
+  }
+  .chat-page-wrapper .comments-modal-header {
+    padding: 1rem;
+  }
+}

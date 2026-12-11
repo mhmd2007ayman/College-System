@@ -1,0 +1,211 @@
+/* AssignmentsManager.css - نسخة متكاملة وتحسينات عصرية */
+
+.assignments-manager-wrapper {
+  background: white;
+  border-radius: 32px;
+  padding: 1.8rem;
+  box-shadow: 0 12px 30px rgba(10, 46, 92, 0.08);
+  font-family: 'Cairo', sans-serif;
+  direction: rtl;
+}
+
+/* التبويبات الداخلية */
+.assignments-inner-tabs {
+  border-bottom: 2px solid #eef2f6;
+  padding-bottom: 0.8rem;
+  margin-bottom: 1.5rem;
+  display: flex;
+  gap: 1rem;
+  flex-wrap: wrap;
+}
+
+.assignments-inner-tabs .btn {
+  border-radius: 40px;
+  padding: 0.5rem 1.6rem;
+  font-weight: 600;
+  transition: 0.2s;
+  font-size: 0.9rem;
+}
+
+/* أنماط عامة للبطاقات والقائمة */
+.student-item {
+  transition: 0.2s;
+  border: 1px solid #edf2f7;
+  border-radius: 24px;
+  background: #ffffff;
+  margin-bottom: 1rem;
+}
+
+.student-item:hover {
+  border-color: #c9a03d;
+  box-shadow: 0 8px 20px rgba(10, 46, 92, 0.05);
+}
+
+/* نموذج الإنشاء الحديث */
+.create-assignment-modern {
+  max-width: 700px;
+  margin: 0 auto;
+}
+
+.form-card {
+  background: #ffffff;
+  border-radius: 28px;
+  padding: 2rem;
+  box-shadow: 0 8px 20px rgba(0,0,0,0.02);
+  border: 1px solid #edf2f7;
+}
+
+.form-title {
+  font-size: 1.5rem;
+  font-weight: 700;
+  color: #0a2e5c;
+  margin-bottom: 1.5rem;
+  border-right: 4px solid #c9a03d;
+  padding-right: 1rem;
+}
+
+.input-group-modern {
+  position: relative;
+  margin-bottom: 1.5rem;
+}
+
+.input-group-modern .input-icon {
+  position: absolute;
+  right: 16px;
+  top: 50%;
+  transform: translateY(-50%);
+  color: #c9a03d;
+  font-size: 1.1rem;
+}
+
+.input-group-modern input,
+.input-group-modern textarea {
+  width: 100%;
+  padding: 0.8rem 3rem 0.8rem 1rem;
+  border: 1px solid #e2e8f0;
+  border-radius: 20px;
+  font-family: 'Cairo', sans-serif;
+  font-size: 0.95rem;
+  transition: 0.2s;
+  background: #fafcff;
+}
+
+.input-group-modern input:focus,
+.input-group-modern textarea:focus {
+  outline: none;
+  border-color: #c9a03d;
+  box-shadow: 0 0 0 3px rgba(201, 160, 61, 0.2);
+}
+
+.file-upload-area {
+  background: #f8fafd;
+  border: 1px dashed #cbd5e1;
+  border-radius: 20px;
+  padding: 0.8rem;
+  margin-bottom: 1.5rem;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+}
+
+.file-label {
+  background: white;
+  border-radius: 40px;
+  padding: 0.4rem 1rem;
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  cursor: pointer;
+  font-size: 0.85rem;
+  border: 1px solid #e2e8f0;
+  transition: 0.2s;
+}
+
+.file-label:hover {
+  border-color: #c9a03d;
+  background: #fffaf0;
+}
+
+.remove-file {
+  background: none;
+  border: none;
+  color: #ef4444;
+  font-size: 0.8rem;
+  cursor: pointer;
+}
+
+.btn-block {
+  width: 100%;
+  justify-content: center;
+}
+
+.success-card {
+  margin-top: 2rem;
+  background: #f0fdf4;
+  border-radius: 28px;
+  padding: 1.2rem;
+  border: 1px solid #bbf7d0;
+}
+
+.success-header {
+  font-weight: 700;
+  font-size: 1.2rem;
+  color: #15803d;
+  margin-bottom: 0.8rem;
+}
+
+.link-copy-box {
+  display: flex;
+  gap: 0.5rem;
+  flex-wrap: wrap;
+  align-items: center;
+}
+
+.link-copy-box input {
+  flex: 1;
+  background: white;
+  border: 1px solid #e2e8f0;
+  border-radius: 40px;
+  padding: 0.4rem 0.8rem;
+  font-size: 0.8rem;
+  direction: ltr;
+  text-align: left;
+}
+
+.link-copy-box button {
+  background: #c9a03d;
+  border: none;
+  border-radius: 40px;
+  padding: 0.4rem 1rem;
+  color: #0a2e5c;
+  font-weight: 600;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  transition: 0.2s;
+}
+
+.link-copy-box button:hover {
+  background: #0a2e5c;
+  color: white;
+}
+
+/* إصلاح مشكلة العرض على الهواتف */
+@media (max-width: 640px) {
+  .assignments-manager-wrapper {
+    padding: 1rem;
+  }
+  .form-card {
+    padding: 1.2rem;
+  }
+  .input-group-modern input,
+  .input-group-modern textarea {
+    font-size: 0.85rem;
+  }
+  .assignments-inner-tabs .btn {
+    padding: 0.3rem 1.2rem;
+    font-size: 0.8rem;
+  }
+}

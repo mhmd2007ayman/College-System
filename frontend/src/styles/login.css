@@ -1,0 +1,232 @@
+/* ============================================
+   LOGIN & REGISTER STYLES - معزولة بالكامل
+   ============================================ */
+
+.login-page-wrapper .bodyLogin {
+  margin: 0;
+  height: 100vh;
+  background-image: url("../assets/images/univertyBackground.png");
+  background-size: cover;
+  background-position: center;
+  background-repeat: no-repeat;
+  /* تم حذف direction: ltr من هنا لأنه سيعزل داخل النطاق فقط */
+}
+
+.login-page-wrapper .containerBody {
+  height: 100vh;
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  padding-right: 80px;
+}
+
+.login-page-wrapper .boxBody {
+  width: clamp(300px, 30vw, 600px);
+  padding: clamp(20px, 3vw, 40px);
+  border-radius: 10px;
+  text-align: center;
+}
+
+.login-page-wrapper .rtlInput {
+  direction: rtl;
+  text-align: left;
+  right: 0px;
+  left: auto;
+}
+
+.login-page-wrapper .rtlInput2 {
+  direction: rtl;
+  text-align: left;
+  right: 30px;
+  left: auto;
+}
+
+.login-page-wrapper .divider {
+  display: flex;
+  align-items: center;
+  text-align: center;
+  margin: 5px 0;
+}
+
+.login-page-wrapper .divider::before,
+.login-page-wrapper .divider::after {
+  content: "";
+  flex: 1;
+  height: 1px;
+  background-color: #999;
+}
+
+.login-page-wrapper .divider span {
+  padding: 0 10px;
+  font-weight: bold;
+  color: #555;
+}
+
+.login-page-wrapper .google-btn {
+  width: 100%;
+  padding: 10px 15px;
+  border: none;
+  border-radius: 8px;
+  background: white;
+  color: #444;
+  font-size: 16px;
+  font-weight: bold;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  box-shadow: 0 2px 6px rgba(0,0,0,0.2);
+  transition: 0.3s;
+}
+
+.login-page-wrapper .google-btn:hover {
+  background: #f8f9fa;
+  transform: translateY(-2px);
+  box-shadow: 0 4px 8px rgba(0,0,0,0.15);
+}
+
+.login-page-wrapper .google-btn img {
+  width: 22px;
+}
+
+.login-page-wrapper .login__eye {
+  width: max-content;
+  height: max-content;
+  position: absolute;
+  left: 0.75rem;
+  top: 0;
+  bottom: 0;
+  margin: auto 0;
+  font-size: 1.25rem;
+  cursor: pointer;
+}
+
+.login-page-wrapper .login__content {
+  position: relative;
+  overflow: hidden;
+}
+
+.login-page-wrapper .login__form,
+.login-page-wrapper .login__form2 {
+  position: relative;
+  width: 100%;
+  transition: transform 0.6s ease, opacity 0.4s ease;
+  top: 0;
+  left: 0;
+}
+
+/* ✅ الفورم الظاهر */
+.login-page-wrapper .show {
+  transform: translateX(0);
+  opacity: 1;
+  z-index: 2;
+}
+
+/* ✅ الفورم المختفي شمال */
+.login-page-wrapper .tran-sign2 {
+  transform: translateX(-120%);
+  opacity: 0;
+  z-index: 1;
+  position: absolute;
+}
+
+/* ✅ الفورم المختفي يمين (للبداية) */
+.login-page-wrapper .hide-right,
+.login-page-wrapper .hide-right2 {
+  transform: translateX(120%);
+  opacity: 0;
+  z-index: 1;
+  position: absolute;
+}
+
+/* ===== تحسينات حجم العناصر فقط ===== */
+.login-page-wrapper .input-group .form-control {
+  height: 50px;
+  font-size: 1rem;
+}
+
+.login-page-wrapper .btn-primary {
+  height: 50px;
+  font-size: 1rem;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: linear-gradient(135deg, #0a2e5c, #1e4a7a);
+  border: none;
+  border-radius: 8px;
+  color: white;
+  font-weight: 600;
+  width: 100%;
+  transition: all 0.3s;
+}
+
+.login-page-wrapper .btn-primary:hover {
+  background: #c9a03d;
+  transform: translateY(-2px);
+  box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+}
+
+.login-page-wrapper .input-group .d-flex.w-100 {
+  background: #f8f9fa;
+  padding: 8px;
+  border-radius: 8px;
+}
+
+.login-page-wrapper .input-group .d-flex.w-100 .d-flex {
+  gap: 8px;
+}
+
+.login-page-wrapper .input-group .d-flex.w-100 input[type="radio"] {
+  width: 18px;
+  height: 18px;
+  cursor: pointer;
+}
+
+/* تحسينات للشاشات الصغيرة */
+@media (max-width: 768px) {
+  .login-page-wrapper .containerBody {
+    justify-content: center;
+    padding-right: 0;
+  }
+  
+  .login-page-wrapper .boxBody {
+    width: 90%;
+    max-width: 400px;
+  }
+  
+  .login-page-wrapper .btn-primary {
+    height: 48px;
+    font-size: 0.95rem;
+  }
+  
+  .login-page-wrapper .input-group .form-control {
+    height: 48px;
+  }
+  
+  .login-page-wrapper .input-group .d-flex.w-100 {
+    flex-direction: column;
+    gap: 8px;
+  }
+  
+  .login-page-wrapper .input-group .d-flex.w-100 .d-flex {
+    width: 100%;
+    justify-content: space-between;
+  }
+}
+
+@media (max-width: 480px) {
+  .login-page-wrapper .boxBody {
+    width: 95%;
+    padding: 20px;
+  }
+  
+  .login-page-wrapper .btn-primary {
+    height: 45px;
+    font-size: 0.9rem;
+  }
+  
+  .login-page-wrapper .input-group .form-control {
+    height: 45px;
+  }
+}
